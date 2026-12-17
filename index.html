@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yılbaşı Çekilişi — Winter Gala</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#F4EFE6',
+                        ivory: '#FBF9F4',
+                        forest: {
+                            DEFAULT: '#1B3022',
+                            light: '#274431',
+                            dark: '#122117',
+                        },
+                        burgundy: {
+                            DEFAULT: '#4A1C24',
+                            light: '#642631',
+                            dark: '#351218',
+                        },
+                        gold: {
+                            DEFAULT: '#B89758',
+                            light: '#D2B67E',
+                            dark: '#94773E',
+                        },
+                        ink: '#221E1A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4EFE6;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(184, 151, 88, 0.10) 0%, transparent 48%),
+                radial-gradient(circle at 82% 85%, rgba(27, 48, 34, 0.08) 0%, transparent 48%),
+                linear-gradient(180deg, rgba(251, 249, 244, 0.35) 0%, rgba(244, 239, 230, 0) 100%);
+            min-height: 100vh;
+            color: #221E1A;
+            overflow-x: hidden;
+        }
+
+        /* Double Antique Gold Border Stationery Card */
+        .gala-card {
+            background-color: #FBF9F4;
+            border: 1.5px solid #B89758;
+            box-shadow:
+                0 24px 60px -24px rgba(27, 48, 34, 0.18),
+                0 4px 16px -6px rgba(74, 28, 36, 0.06);
+            position: relative;
+        }
+        .gala-card::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(184, 151, 88, 0.45);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Delicate Ambient Gold Motes */
+        .mote-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .mote {
+            position: absolute;
+            top: -5%;
+            background: radial-gradient(circle, rgba(210, 182, 126, 0.85) 0%, rgba(184, 151, 88, 0) 70%);
+            border-radius: 9999px;
+            opacity: 0;
+            animation: drift linear infinite;
+        }
+        @keyframes drift {
+            0% { transform: translateY(-5vh) translateX(0); opacity: 0; }
+            18% { opacity: 0.55; }
+            82% { opacity: 0.45; }
+            100% { transform: translateY(105vh) translateX(22px); opacity: 0; }
+        }
+
+        /* Ornate Wax Seal */
+        .wax-seal {
+            background: radial-gradient(circle at 32% 28%, #7D2D3B 0%, #4A1C24 62%, #2D0F15 100%);
+            box-shadow:
+                0 12px 28px -6px rgba(74, 28, 36, 0.55),
+                inset 0 2px 5px rgba(255, 224, 214, 0.28),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(184, 151, 88, 0.55);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.06);
+            box-shadow:
+                0 16px 34px -6px rgba(74, 28, 36, 0.65),
+                inset 0 2px 7px rgba(255, 224, 214, 0.38),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.45);
+        }
+        .wax-seal:active {
+            transform: scale(0.95);
+        }
+
+        /* Envelope Flap Subtle Geometry */
+        .envelope-box {
+            background: linear-gradient(160deg, #FBF9F4 0%, #EFE8DA 100%);
+            border: 1px solid #B89758;
+            position: relative;
+            overflow: hidden;
+        }
+        .envelope-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 140%;
+            height: 62%;
+            transform: translateX(-50%) rotate(0deg);
+            border-bottom: 1px solid rgba(184, 151, 88, 0.5);
+            border-radius: 0 0 50% 50%;
+            background: linear-gradient(180deg, rgba(184, 151, 88, 0.08) 0%, rgba(184, 151, 88, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        /* Fade & Rise */
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Gold Shimmer for Revealed Name */
+        @keyframes gold-glow {
+            0%, 100% { text-shadow: 0 0 0 rgba(184, 151, 88, 0); }
+            50% { text-shadow: 0 0 18px rgba(184, 151, 88, 0.45); }
+        }
+        .reveal-shimmer {
+            animation: gold-glow 3s ease-in-out infinite;
+        }
+
+        /* Gold Particle Burst inside Reveal Card */
+        .gold-burst-particle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 9999px;
+            pointer-events: none;
+            animation: burst-out 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes burst-out {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4);
+            }
+            75% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1);
+            }
+        }
+
+        /* Refined Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F4EFE6; }
+        ::-webkit-scrollbar-thumb { background: #B89758; border-radius: 999px; }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-forest selection:text-ivory">
+
+    <!-- Subtle Floating Gold Motes -->
+    <div id="mote-container" class="mote-container"></div>
+
+    <!-- Main Page Wrapper -->
+    <div class="relative z-10 max-w-2xl mx-auto px-4 py-10 sm:py-16 min-h-screen flex flex-col justify-between">
+
+        <!-- Editorial Header -->
+        <header class="text-center mb-10">
+            <div class="inline-flex items-center gap-3 text-[11px] font-medium tracking-[0.3em] text-gold-dark uppercase mb-3">
+                <span class="w-9 h-[1px] bg-gold/70"></span>
+                <span>Winter Gala · 2027</span>
+                <span class="w-9 h-[1px] bg-gold/70"></span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-6xl font-semibold text-forest tracking-tight leading-tight">
+                Yılbaşı Çekilişi
+            </h1>
+            <p class="font-serif italic text-lg sm:text-xl text-burgundy/90 mt-2">
+                Dört seçkin davetli için gizli hediyeleşme merasimi
+            </p>
+
+            <!-- Editorial Tab Navigation -->
+            <nav class="mt-8 inline-flex items-center border border-gold/60 bg-ivory/90 p-1 shadow-sm">
+                <button id="tab-draw-btn" onclick="switchTab('draw')" class="px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] bg-forest text-ivory transition cursor-pointer">
+                    Çekiliş
+                </button>
+                <button id="tab-wishlist-btn" onclick="switchTab('wishlist')" class="px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest hover:bg-parchment transition cursor-pointer">
+                    İstek Listesi
+                </button>
+            </nav>
+        </header>
+
+        <!-- Primary Interactive Stage -->
+        <main class="flex-1 flex flex-col justify-center">
+
+            <!-- DRAW SECTION WRAPPER -->
+            <div id="section-draw">
+            <!-- VIEW 1: Ready / Pre-configured Participants -->
+            <section id="view-setup" class="gala-card rounded-sm p-7 sm:p-11 animate-fade-up">
+                <div class="text-center mb-7">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-dark mb-2">Davetli Listesi</p>
+                    <h2 class="font-display text-3xl text-forest">Katılımcılar</h2>
+                    <div class="w-12 h-[1px] bg-gold/60 mx-auto mt-3"></div>
+                </div>
+
+                <!-- Read-Only Elegant Guest List -->
+                <div id="guest-display-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-lg mx-auto mb-7">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Collapsible Edit Names Form -->
+                <div id="guest-edit-panel" class="hidden max-w-md mx-auto mb-7 pt-2 space-y-3 border-t border-gold/30">
+                    <p class="font-serif italic text-sm text-ink/65 text-center mb-2">İsimleri aşağıdan güncelleyebilirsiniz.</p>
+                    <div id="participant-inputs" class="space-y-3"></div>
+                    <div id="setup-error" class="hidden p-2.5 border border-burgundy/40 bg-burgundy/5 text-burgundy text-xs text-center font-medium"></div>
+                    <div class="flex justify-center pt-2">
+                        <button onclick="saveEditedNames()" class="px-5 py-2 border border-forest text-forest hover:bg-forest hover:text-ivory text-[10px] font-semibold uppercase tracking-[0.2em] transition">
+                            Değişiklikleri Kaydet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Start Action -->
+                <div class="text-center space-y-4">
+                    <button onclick="startDrawSession()" class="w-full max-w-md py-4 px-8 bg-forest hover:bg-forest-light text-ivory text-xs font-semibold uppercase tracking-[0.28em] border border-gold/60 transition-all duration-200 shadow-lg cursor-pointer">
+                        Çekilişi Başlat
+                    </button>
+                    <div>
+                        <button id="toggle-edit-btn" onclick="toggleEditPanel()" class="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/55 hover:text-burgundy underline underline-offset-4 transition cursor-pointer">
+                            İsimleri Düzenle
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: Sequential Private Draw Envelope -->
+            <section id="view-drawing" class="hidden gala-card rounded-sm p-7 sm:p-11 text-center animate-fade-up">
+                <!-- Progress Indicator -->
+                <div class="flex items-center justify-between border-b border-gold/35 pb-3.5 mb-7 text-[10px] sm:text-[11px] uppercase tracking-[0.22em]">
+                    <span class="text-gold-dark font-semibold">
+                        Sıra: <span id="turn-progress" class="text-forest">1 / 4</span>
+                    </span>
+                    <span class="text-ink/55">
+                        Kalan İsim: <span id="remaining-count" class="text-forest font-semibold">4</span>
+                    </span>
+                </div>
+
+                <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-dark mb-1">Sıradaki İsim</p>
+                <h2 id="current-drawer-name" class="font-display text-4xl sm:text-5xl text-forest font-semibold tracking-wide">
+                    Gülnihal
+                </h2>
+                <p id="current-drawer-subtitle" class="hidden font-serif italic text-base text-gold-dark mt-1"></p>
+
+                <p class="font-serif italic text-base sm:text-lg text-ink/70 mt-3 mb-7 max-w-md mx-auto">
+                    Lütfen yalnızca sizin baktığınızdan emin olunuz ve balmumu mührü kırarak zarfınızı açınız.
+                </p>
+
+                <!-- Witty Aristocratic Self-Draw Warning -->
+                <div id="self-draw-warning" class="hidden max-w-md mx-auto mb-6 p-4 border border-burgundy/45 bg-burgundy/5 text-burgundy animate-fade-up">
+                    <p class="font-display text-lg font-semibold leading-snug">
+                        Kaderin bir cilvesi: Kendinizi çektiniz.
+                    </p>
+                    <p class="font-serif italic text-sm text-ink/80 mt-1">
+                        Asilzadeler kendi kendine hediye takdim etmez. Zarfı yeniden karıştırdık; lütfen tekrar çekiniz.
+                    </p>
+                </div>
+
+                <!-- Wax-Sealed Envelope -->
+                <div class="envelope-box max-w-xs mx-auto my-6 rounded-sm py-11 px-6 shadow-inner">
+                    <button id="wax-seal-btn" onclick="performDraw()" class="wax-seal w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center text-ivory cursor-pointer relative z-10">
+                        <span class="font-display italic text-2xl leading-none text-gold-light">M</span>
+                        <span class="text-[8px] uppercase tracking-[0.25em] text-ivory/85 mt-1">Mühür</span>
+                    </button>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-gold-dark mt-5 relative z-10">
+                        Zarfı Açmak İçin Dokunun
+                    </p>
+                </div>
+
+                <!-- Main Draw Button -->
+                <button id="draw-action-btn" onclick="performDraw()" class="w-full max-w-xs mx-auto mt-2 py-3.5 px-6 bg-forest hover:bg-forest-light text-ivory text-xs font-semibold uppercase tracking-[0.25em] border border-gold/60 transition shadow-md cursor-pointer">
+                    Mührü Kır ve Çek
+                </button>
+            </section>
+
+            <!-- VIEW 3: Ornate Reveal Card with Gold Particle Burst -->
+            <section id="view-reveal" class="hidden gala-card rounded-sm p-7 sm:p-11 text-center animate-fade-up relative overflow-hidden">
+                <!-- Particle Burst Container -->
+                <div id="burst-layer" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+
+                <div class="relative z-10">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark mb-3">
+                        Resmi Eşleşme Belgesi
+                    </p>
+                    <p class="font-serif italic text-lg sm:text-xl text-ink/80">
+                        Sayın <span id="reveal-drawer-name" class="font-semibold text-forest not-italic"></span>, yılbaşı armağanınızı takdim edeceğiniz isim:
+                    </p>
+
+                    <div class="my-8 py-9 px-5 border-y border-gold/55 bg-parchment/75 relative">
+                        <h3 id="reveal-target-name" class="font-display text-5xl sm:text-6xl font-semibold text-burgundy reveal-shimmer tracking-wide"></h3>
+                        <p id="reveal-target-subtitle" class="hidden font-serif italic text-lg text-gold-dark mt-2"></p>
+                    </div>
+
+                    <p class="text-xs text-ink/65 max-w-md mx-auto mb-7 leading-relaxed">
+                        Bu ismi hafızanıza kaydediniz. Aşağıdaki butona bastığınızda bu isim havuzdan çıkarılacak ve sıra bir sonraki davetliye geçecektir.
+                    </p>
+
+                    <button onclick="confirmAndHideResult()" class="w-full max-w-sm mx-auto py-3.5 px-6 bg-burgundy hover:bg-burgundy-light text-ivory text-xs font-semibold uppercase tracking-[0.22em] border border-gold/55 transition shadow-md cursor-pointer">
+                        Gördüm, Gizle ve Sıradakine Geç
+                    </button>
+                </div>
+            </section>
+
+            <!-- VIEW 4: Elegant Completion Screen -->
+            <section id="view-complete" class="hidden gala-card rounded-sm p-9 sm:p-14 text-center animate-fade-up">
+                <div class="w-12 h-12 mx-auto mb-5 rounded-full border border-gold flex items-center justify-center text-gold-dark font-display italic text-2xl">
+                    ✦
+                </div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark mb-2">Merasim Sona Erdi</p>
+                <h2 class="font-display text-4xl sm:text-5xl text-forest mb-4">Çekiliş Tamamlandı</h2>
+                <p class="font-serif italic text-lg sm:text-xl text-ink/75 max-w-md mx-auto mb-9 leading-relaxed">
+                    Tüm eşleşmeler gizlilik içerisinde mühürlendi. Mutlu, zarif ve unutulmaz bir yeni yıl dileriz.
+                </p>
+
+                <button onclick="openResetModal()" class="py-3 px-8 border border-gold bg-transparent hover:bg-forest hover:text-ivory text-forest text-[11px] font-semibold uppercase tracking-[0.24em] transition cursor-pointer">
+                    Yeni Çekiliş Başlat
+                </button>
+            </section>
+            </div>
+
+            <!-- WISHLIST SECTION: Absurdly Expensive Multi-Million-Dollar Luxury Gift Ideas -->
+            <div id="section-wishlist" class="hidden space-y-6 animate-fade-up">
+
+                <!-- Participant Selector & Personal Wishlist Card -->
+                <section class="gala-card rounded-sm p-6 sm:p-9">
+                    <div class="text-center mb-6">
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-dark mb-1.5">Yüksek Zümre Talepleri</p>
+                        <h2 class="font-display text-3xl text-forest">İstek Listesi</h2>
+                        <div class="w-12 h-[1px] bg-gold/60 mx-auto mt-3"></div>
+                    </div>
+
+                    <!-- Participant Tabs -->
+                    <div id="wishlist-participant-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Add Custom Luxury Item Form -->
+                    <form onsubmit="addCustomWishlistItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-6 pt-4 border-t border-gold/30">
+                        <input id="custom-wish-title" type="text" placeholder="Örn: Monaco'da özel yat bağlama yeri..." required
+                            class="sm:col-span-6 px-3.5 py-2.5 bg-parchment/70 border border-gold/50 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-forest">
+                        <input id="custom-wish-price" type="text" placeholder="Yaklaşık bedel (örn: ~€18.000.000)"
+                            class="sm:col-span-4 px-3.5 py-2.5 bg-parchment/70 border border-gold/50 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-forest">
+                        <button type="submit" class="sm:col-span-2 py-2.5 px-4 bg-forest hover:bg-forest-light text-ivory text-[10px] font-semibold uppercase tracking-[0.2em] border border-gold/50 transition cursor-pointer">
+                            Ekle
+                        </button>
+                    </form>
+
+                    <!-- Selected Participant's Saved Wishlist -->
+                    <div>
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-dark mb-3">
+                            <span id="active-wishlist-owner" class="text-forest">Gülnihal</span> İçin Seçilen İstekler
+                        </p>
+                        <div id="personal-wishlist-items" class="space-y-2.5">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Random Spotlight Suggestion Card -->
+                <section class="gala-card rounded-sm p-6 sm:p-8 text-center">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-dark mb-2">Günün Milyonluk İlhamı</p>
+                    <div id="spotlight-card" class="my-4 py-5 px-5 border-y border-gold/45 bg-parchment/70">
+                        <p id="spotlight-category" class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-semibold mb-1"></p>
+                        <h3 id="spotlight-title" class="font-display text-2xl sm:text-3xl text-forest font-semibold leading-snug"></h3>
+                        <p id="spotlight-desc" class="font-serif italic text-base text-ink/75 mt-1.5 max-w-lg mx-auto"></p>
+                        <p id="spotlight-price" class="font-display text-lg text-gold-dark font-semibold mt-2.5"></p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5">
+                        <button onclick="addSpotlightToWishlist()" class="w-full sm:w-auto px-6 py-3 bg-burgundy hover:bg-burgundy-light text-ivory text-[11px] font-semibold uppercase tracking-[0.22em] border border-gold/55 transition cursor-pointer">
+                            Listeme Ekle
+                        </button>
+                        <button onclick="pickRandomSpotlight()" class="w-full sm:w-auto px-6 py-3 border border-forest text-forest hover:bg-forest hover:text-ivory text-[11px] font-semibold uppercase tracking-[0.22em] transition cursor-pointer">
+                            Yeni Milyonluk Öneri Ver
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Curated Catalogue of 12 Absurdly Expensive Ideas -->
+                <section class="gala-card rounded-sm p-6 sm:p-9">
+                    <div class="text-center mb-6">
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-dark mb-1.5">Özel Müzayede &amp; Koleksiyon</p>
+                        <h3 class="font-display text-2xl sm:text-3xl text-forest">Küratörün Absürt Önerileri</h3>
+                    </div>
+                    <div id="luxury-catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="text-center mt-12 pb-6 text-[10px] uppercase tracking-[0.24em] text-ink/45">
+            Est. 2026 · Winter Gala Soirée
+            <span id="footer-reset-wrap" class="hidden">
+                · <button onclick="openResetModal()" class="underline underline-offset-4 hover:text-burgundy transition cursor-pointer">Sıfırla</button>
+            </span>
+        </footer>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-dark/65 backdrop-blur-sm">
+        <div class="gala-card rounded-sm p-7 max-w-sm w-full text-center animate-fade-up">
+            <h3 class="font-display text-2xl text-forest mb-2">Yeni Çekiliş?</h3>
+            <p class="font-serif italic text-base text-ink/75 mb-6">
+                Mevcut eşleşme kayıtları temizlenecek ve mühürler yeniden hazırlanacaktır.
+            </p>
+            <div class="space-y-2.5">
+                <button onclick="resetDraw()" class="w-full py-2.5 bg-burgundy hover:bg-burgundy-light text-ivory text-xs font-semibold uppercase tracking-[0.22em] transition cursor-pointer">
+                    Evet, Yeniden Başlat
+                </button>
+                <button onclick="closeResetModal()" class="w-full py-2 text-ink/60 hover:text-forest text-xs uppercase tracking-[0.18em] transition cursor-pointer">
+                    Vazgeç
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'old_money_secret_santa_v4';
+
+        const DEFAULT_PARTICIPANTS = [
+            { name: 'Gülnihal', subtitle: '' },
+            { name: 'Leyla', subtitle: '' },
+            { name: 'Damla', subtitle: '' },
+            { name: 'Arianochka', subtitle: 'Arianna · Аріаночка' }
+        ];
+
+        const LUXURY_SUGGESTIONS = [
+            {
+                id: 'yacht-60m',
+                category: 'Denizcilik',
+                title: '60 Metrelik Özel Süperyat',
+                price: '~€45.000.000',
+                desc: 'Helikopter pisti, sonsuzluk havuzu ve özel şef mürettebatlı Akdeniz klasiği.'
+            },
+            {
+                id: 'patek-chime',
+                category: 'Haute Horlogerie',
+                title: 'Patek Philippe Grandmaster Chime',
+                price: '~$31.000.000',
+                desc: '20 komplikasyonlu, çift kadranlı ve müzayede tarihinin en nadir kol saatlerinden biri.'
+            },
+            {
+                id: 'cartier-necklace',
+                category: 'Yüksek Mücevherat',
+                title: 'Cartier Yüksek Mücevherat Kolyesi',
+                price: '~€14.500.000',
+                desc: 'Platin montür üzerine nadir Kolombiya zümrütleri ve baget kesim pırlantalar.'
+            },
+            {
+                id: 'swiss-chalet',
+                category: 'Emlak & Malikâne',
+                title: 'İsviçre Alpleri’nde Özel Şale',
+                price: '~€28.000.000',
+                desc: 'Gstaad’da kayak pistine doğrudan bağlantılı, özel spa ve şarap mahzenli dağ köşkü.'
+            },
+            {
+                id: 'gulfstream-g700',
+                category: 'Havacılık',
+                title: 'Gulfstream G700 Özel Jet',
+                price: '~$78.000.000',
+                desc: 'Beş ayrı yaşam alanlı, okyanus aşırı kesintisiz uçuş menziline sahip gökyüzü sarayı.'
+            },
+            {
+                id: 'vangogh-art',
+                category: 'Güzel Sanatlar',
+                title: 'Van Gogh Tablosu veya Müzayede Başyapıtı',
+                price: '~$65.000.000',
+                desc: 'Özel koleksiyondan çıkma, müze sertifikalı post-empresyonist nadide eser.'
+            },
+            {
+                id: 'monaco-penthouse',
+                category: 'Emlak & Malikâne',
+                title: 'Monaco Yat Limanı Manzaralı Penthouse',
+                price: '~€35.000.000',
+                desc: 'Port Hercule’e tepeden bakan, Formula 1 pisti manzaralı özel teraslı çatı katı.'
+            },
+            {
+                id: 'pink-diamond',
+                category: 'Yüksek Mücevherat',
+                title: 'Nadir Pembe Elmas Yüzük',
+                price: '~$22.000.000',
+                desc: 'GIA sertifikalı Fancy Vivid Pink kesim, yalnızca birkaç örneği bulunan koleksiyon taşı.'
+            },
+            {
+                id: 'ferrari-250gto',
+                category: 'Klasik Otomobil',
+                title: 'Klasik Ferrari 250 GTO (1962)',
+                price: '~$52.000.000',
+                desc: 'Dünya genelinde sadece 36 adet üretilmiş, otomotiv tarihinin en değerli efsanesi.'
+            },
+            {
+                id: 'private-island',
+                category: 'Emlak & Malikâne',
+                title: 'Özel Tropikal Ada',
+                price: '~$40.000.000',
+                desc: 'Karayipler’de turkuaz lagünlü, özel iskeleli ve sürdürülebilir malikâneli ada.'
+            },
+            {
+                id: 'versailles-estate',
+                category: 'Tarihi Malikâne',
+                title: 'Versailles Tarzı Tarihi Şato',
+                price: '~€58.000.000',
+                desc: 'Fransa’da 18. yüzyıldan kalma simetrik bahçeli, balo salonlu ve göletli malikâne.'
+            },
+            {
+                id: 'faberge-egg',
+                category: 'Koleksiyon Parçası',
+                title: 'İmparatorluk Fabergé Yumurtası',
+                price: '~€24.000.000',
+                desc: 'Mineli, altın işlemeli ve gizli mekanizmalı orijinal çarlık dönemi mücevher eseri.'
+            }
+        ];
+
+        let state = {
+            participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
+            started: false,
+            currentIndex: 0,
+            remainingPool: [],
+            assignments: {},
+            pendingTarget: null,
+            completed: false,
+            wishlists: {}
+        };
+
+        let activeWishlistParticipant = DEFAULT_PARTICIPANTS[0].name;
+        let currentSpotlight = LUXURY_SUGGESTIONS[0];
+
+        // ==================== LOCAL STORAGE ====================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.participants) && parsed.participants.length === 4) {
+                        state = { ...state, ...parsed };
+                        if (!state.wishlists || typeof state.wishlists !== 'object') {
+                            state.wishlists = {};
+                        }
+                        if (!state.participants.some(p => p.name === activeWishlistParticipant)) {
+                            activeWishlistParticipant = state.participants[0].name;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Kayıt okunamadı:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Kayıt yazılamadı:', e);
+            }
+        }
+
+        // ==================== AMBIENT GOLD MOTES ====================
+        function createAmbientMotes() {
+            const container = document.getElementById('mote-container');
+            for (let i = 0; i < 20; i++) {
+                const mote = document.createElement('div');
+                mote.className = 'mote';
+                const size = Math.random() * 5 + 2.5;
+                mote.style.width = size + 'px';
+                mote.style.height = size + 'px';
+                mote.style.left = (Math.random() * 100) + 'vw';
+                mote.style.animationDuration = (Math.random() * 16 + 12) + 's';
+                mote.style.animationDelay = (Math.random() * -20) + 's';
+                container.appendChild(mote);
+            }
+        }
+
+        // ==================== SETUP & PARTICIPANT RENDERING ====================
+        function renderGuestDisplay() {
+            const list = document.getElementById('guest-display-list');
+            list.innerHTML = '';
+            state.participants.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-4 bg-parchment/85 border border-gold/45 flex flex-col items-center justify-center text-center min-h-[76px]';
+                card.innerHTML = `
+                    <span class="text-[9px] uppercase tracking-[0.25em] text-gold-dark mb-1">Davetli ${idx + 1}</span>
+                    <span class="font-display text-xl text-forest font-medium leading-tight">${escapeHtml(p.name)}</span>
+                    ${p.subtitle ? `<span class="font-serif italic text-xs text-ink/60 mt-0.5">${escapeHtml(p.subtitle)}</span>` : ''}
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function renderParticipantInputs() {
+            const container = document.getElementById('participant-inputs');
+            container.innerHTML = '';
+            state.participants.forEach((p, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-3 border-b border-gold/50 pb-1.5';
+                row.innerHTML = `
+                    <span class="font-display italic text-gold-dark w-5 text-sm">${idx + 1}.</span>
+                    <input type="text" id="p-input-${idx}" value="${escapeHtml(p.name)}" placeholder="İsim giriniz..."
+                        class="w-full bg-transparent font-serif text-xl text-forest focus:outline-none placeholder:text-ink/35">
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function toggleEditPanel() {
+            const panel = document.getElementById('guest-edit-panel');
+            const btn = document.getElementById('toggle-edit-btn');
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                renderParticipantInputs();
+                panel.classList.remove('hidden');
+                btn.textContent = 'Düzenlemeyi Kapat';
+            } else {
+                panel.classList.add('hidden');
+                btn.textContent = 'İsimleri Düzenle';
+            }
+        }
+
+        function saveEditedNames() {
+            const errorEl = document.getElementById('setup-error');
+            const updated = [];
+            for (let i = 0; i < 4; i++) {
+                const val = document.getElementById(`p-input-${i}`).value.trim();
+                if (!val) {
+                    errorEl.textContent = 'Lütfen dört davetlinin de adını eksiksiz giriniz.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                const prevSub = state.participants[i].name === val ? state.participants[i].subtitle : '';
+                updated.push({ name: val, subtitle: prevSub });
+            }
+            const uniqueCheck = new Set(updated.map(p => p.name.toLocaleLowerCase('tr-TR')));
+            if (uniqueCheck.size !== 4) {
+                errorEl.textContent = 'Her davetlinin ismi birbirinden farklı olmalıdır.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+            state.participants = updated;
+            saveState();
+            renderGuestDisplay();
+            toggleEditPanel();
+        }
+
+        function startDrawSession() {
+            state.started = true;
+            state.currentIndex = 0;
+            state.remainingPool = state.participants.map(p => p.name);
+            state.assignments = {};
+            state.pendingTarget = null;
+            state.completed = false;
+            saveState();
+            renderViews();
+        }
+
+        // ==================== VIEW RENDERING ====================
+        function renderViews() {
+            const views = ['view-setup', 'view-drawing', 'view-reveal', 'view-complete'];
+            views.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            const footerReset = document.getElementById('footer-reset-wrap');
+
+            if (!state.started) {
+                footerReset.classList.add('hidden');
+                renderGuestDisplay();
+                document.getElementById('view-setup').classList.remove('hidden');
+                return;
+            }
+
+            footerReset.classList.remove('hidden');
+
+            if (state.completed || state.currentIndex >= state.participants.length) {
+                document.getElementById('view-complete').classList.remove('hidden');
+                return;
+            }
+
+            const drawer = state.participants[state.currentIndex];
+
+            if (state.pendingTarget) {
+                const targetObj = state.participants.find(p => p.name === state.pendingTarget);
+                document.getElementById('reveal-drawer-name').textContent = drawer.name;
+                document.getElementById('reveal-target-name').textContent = state.pendingTarget;
+                const subEl = document.getElementById('reveal-target-subtitle');
+                if (targetObj && targetObj.subtitle) {
+                    subEl.textContent = targetObj.subtitle;
+                    subEl.classList.remove('hidden');
+                } else {
+                    subEl.classList.add('hidden');
+                }
+                document.getElementById('view-reveal').classList.remove('hidden');
+                triggerGoldBurst();
+                return;
+            }
+
+            document.getElementById('turn-progress').textContent = `${state.currentIndex + 1} / ${state.participants.length}`;
+            document.getElementById('remaining-count').textContent = state.remainingPool.length;
+            document.getElementById('current-drawer-name').textContent = drawer.name;
+
+            const subDrawer = document.getElementById('current-drawer-subtitle');
+            if (drawer.subtitle) {
+                subDrawer.textContent = drawer.subtitle;
+                subDrawer.classList.remove('hidden');
+            } else {
+                subDrawer.classList.add('hidden');
+            }
+
+            document.getElementById('self-draw-warning').classList.add('hidden');
+            document.getElementById('draw-action-btn').textContent = 'Mührü Kır ve Çek';
+            document.getElementById('view-drawing').classList.remove('hidden');
+        }
+
+        // ==================== DRAW & DEADLOCK PREVENTION ====================
+        function performDraw() {
+            const drawer = state.participants[state.currentIndex].name;
+            const warningEl = document.getElementById('self-draw-warning');
+            const drawBtn = document.getElementById('draw-action-btn');
+
+            const pool = [...state.remainingPool];
+            if (!pool.length) return;
+
+            // Check deadlock: if we are on the second-to-last person and the last person is still in the pool,
+            // leaving the last person with only their own name would deadlock.
+            const remainingDrawers = state.participants
+                .slice(state.currentIndex + 1)
+                .map(p => p.name);
+
+            let picked = pool[Math.floor(Math.random() * pool.length)];
+
+            if (remainingDrawers.length === 1) {
+                const lastDrawer = remainingDrawers[0];
+                // If the last drawer is still in the pool and we would leave them alone with themselves
+                if (pool.includes(lastDrawer) && picked !== drawer) {
+                    picked = lastDrawer;
+                }
+            }
+
+            // If player is the very last person and somehow only their name exists (safety fallback)
+            if (remainingDrawers.length === 0 && pool.length === 1 && pool[0] === drawer) {
+                warningEl.classList.remove('hidden');
+                drawBtn.textContent = 'Yeniden Çek';
+                return;
+            }
+
+            // Witty self-draw handling: player gets an immediate re-draw without advancing turn
+            if (picked === drawer) {
+                warningEl.classList.remove('hidden');
+                drawBtn.textContent = 'Yeniden Çek';
+                return;
+            }
+
+            warningEl.classList.add('hidden');
+            state.pendingTarget = picked;
+            saveState();
+            renderViews();
+        }
+
+        function confirmAndHideResult() {
+            if (!state.pendingTarget) return;
+            const drawer = state.participants[state.currentIndex].name;
+            const target = state.pendingTarget;
+
+            state.assignments[drawer] = target;
+            state.remainingPool = state.remainingPool.filter(name => name !== target);
+            state.pendingTarget = null;
+            state.currentIndex += 1;
+
+            if (state.currentIndex >= state.participants.length) {
+                state.completed = true;
+            }
+
+            saveState();
+            renderViews();
+        }
+
+        // Refined Gold Particle Burst inside Reveal Card
+        function triggerGoldBurst() {
+            const layer = document.getElementById('burst-layer');
+            layer.innerHTML = '';
+            const colors = ['#B89758', '#D2B67E', '#94773E', '#E8D5A8', '#4A1C24'];
+
+            for (let i = 0; i < 36; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'gold-burst-particle';
+                const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
+                const distance = 90 + Math.random() * 145;
+                const size = 3 + Math.random() * 5;
+
+                dot.style.width = size + 'px';
+                dot.style.height = size + 'px';
+                dot.style.backgroundColor = colors[i % colors.length];
+                dot.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                dot.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+                dot.style.animationDelay = `${Math.random() * 0.12}s`;
+                layer.appendChild(dot);
+            }
+        }
+
+        // ==================== RESET MODAL ====================
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function resetDraw() {
+            state.started = false;
+            state.currentIndex = 0;
+            state.remainingPool = [];
+            state.assignments = {};
+            state.pendingTarget = null;
+            state.completed = false;
+            saveState();
+            closeResetModal();
+            renderViews();
+        }
+
+        // ==================== TAB SWITCHING & WISHLIST ====================
+        function switchTab(tab) {
+            const drawSection = document.getElementById('section-draw');
+            const wishlistSection = document.getElementById('section-wishlist');
+            const drawBtn = document.getElementById('tab-draw-btn');
+            const wishlistBtn = document.getElementById('tab-wishlist-btn');
+
+            if (tab === 'wishlist') {
+                drawSection.classList.add('hidden');
+                wishlistSection.classList.remove('hidden');
+                wishlistBtn.className = 'px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] bg-forest text-ivory transition cursor-pointer';
+                drawBtn.className = 'px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest hover:bg-parchment transition cursor-pointer';
+                renderWishlistSection();
+            } else {
+                wishlistSection.classList.add('hidden');
+                drawSection.classList.remove('hidden');
+                drawBtn.className = 'px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] bg-forest text-ivory transition cursor-pointer';
+                wishlistBtn.className = 'px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest hover:bg-parchment transition cursor-pointer';
+            }
+        }
+
+        function selectWishlistParticipant(name) {
+            activeWishlistParticipant = name;
+            renderWishlistSection();
+        }
+
+        function addItemToWishlist(title, price) {
+            if (!state.wishlists[activeWishlistParticipant]) {
+                state.wishlists[activeWishlistParticipant] = [];
+            }
+            const list = state.wishlists[activeWishlistParticipant];
+            const alreadyExists = list.some(item => item.title.toLocaleLowerCase('tr-TR') === title.toLocaleLowerCase('tr-TR'));
+            if (alreadyExists) return;
+
+            list.unshift({
+                id: Date.now().toString() + Math.random().toString(16).slice(2, 6),
+                title,
+                price: price || 'Fiyat sorunuz'
+            });
+            saveState();
+            renderPersonalWishlist();
+        }
+
+        function addCustomWishlistItem(event) {
+            event.preventDefault();
+            const titleInput = document.getElementById('custom-wish-title');
+            const priceInput = document.getElementById('custom-wish-price');
+            const title = titleInput.value.trim();
+            const price = priceInput.value.trim();
+            if (!title) return;
+
+            addItemToWishlist(title, price || 'Özel Bütçe');
+            titleInput.value = '';
+            priceInput.value = '';
+        }
+
+        function removeWishlistItem(itemId) {
+            const list = state.wishlists[activeWishlistParticipant];
+            if (!list) return;
+            state.wishlists[activeWishlistParticipant] = list.filter(item => item.id !== itemId);
+            saveState();
+            renderPersonalWishlist();
+        }
+
+        function pickRandomSpotlight() {
+            const others = LUXURY_SUGGESTIONS.filter(s => s.id !== currentSpotlight.id);
+            currentSpotlight = others[Math.floor(Math.random() * others.length)];
+            renderSpotlight();
+        }
+
+        function addSpotlightToWishlist() {
+            addItemToWishlist(currentSpotlight.title, currentSpotlight.price);
+        }
+
+        function renderSpotlight() {
+            document.getElementById('spotlight-category').textContent = currentSpotlight.category;
+            document.getElementById('spotlight-title').textContent = currentSpotlight.title;
+            document.getElementById('spotlight-desc').textContent = currentSpotlight.desc;
+            document.getElementById('spotlight-price').textContent = currentSpotlight.price;
+        }
+
+        function renderPersonalWishlist() {
+            document.getElementById('active-wishlist-owner').textContent = activeWishlistParticipant;
+            const container = document.getElementById('personal-wishlist-items');
+            const list = state.wishlists[activeWishlistParticipant] || [];
+
+            if (!list.length) {
+                container.innerHTML = `
+                    <div class="p-5 border border-dashed border-gold/45 bg-parchment/40 text-center">
+                        <p class="font-serif italic text-base text-ink/55">
+                            Henüz eklenmiş bir milyonluk arzu bulunmuyor. Aşağıdaki koleksiyondan seçebilirsiniz.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            list.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 p-3.5 bg-parchment/80 border border-gold/40';
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <p class="font-display text-base sm:text-lg text-forest font-medium leading-snug">${escapeHtml(item.title)}</p>
+                        <p class="text-[11px] font-semibold tracking-[0.14em] text-gold-dark mt-0.5">${escapeHtml(item.price)}</p>
+                    </div>
+                    <button onclick="removeWishlistItem('${item.id}')" class="px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-burgundy border border-burgundy/35 hover:bg-burgundy hover:text-ivory transition cursor-pointer flex-shrink-0">
+                        Çıkar
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderWishlistSection() {
+            if (!state.participants.some(p => p.name === activeWishlistParticipant)) {
+                activeWishlistParticipant = state.participants[0].name;
+            }
+
+            const tabsEl = document.getElementById('wishlist-participant-tabs');
+            tabsEl.innerHTML = '';
+            state.participants.forEach(p => {
+                const isActive = p.name === activeWishlistParticipant;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectWishlistParticipant(p.name);
+                btn.className = isActive
+                    ? 'py-2.5 px-2 bg-burgundy text-ivory border border-gold text-xs font-display tracking-wide transition cursor-pointer'
+                    : 'py-2.5 px-2 bg-parchment/70 text-forest border border-gold/40 hover:border-gold text-xs font-display tracking-wide transition cursor-pointer';
+                btn.textContent = p.name;
+                tabsEl.appendChild(btn);
+            });
+
+            renderPersonalWishlist();
+            renderSpotlight();
+
+            const grid = document.getElementById('luxury-catalogue-grid');
+            grid.innerHTML = '';
+            LUXURY_SUGGESTIONS.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'p-4 bg-parchment/65 border border-gold/40 flex flex-col justify-between gap-3';
+                card.innerHTML = `
+                    <div>
+                        <p class="text-[9px] font-semibold uppercase tracking-[0.22em] text-burgundy mb-1">${escapeHtml(item.category)}</p>
+                        <h4 class="font-display text-lg text-forest font-semibold leading-snug">${escapeHtml(item.title)}</h4>
+                        <p class="font-serif italic text-sm text-ink/75 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-gold/30">
+                        <span class="font-display text-sm font-semibold text-gold-dark">${escapeHtml(item.price)}</span>
+                        <button onclick='addItemToWishlist(${JSON.stringify(item.title)}, ${JSON.stringify(item.price)})' class="px-3 py-1.5 bg-forest hover:bg-forest-light text-ivory text-[10px] font-semibold uppercase tracking-[0.18em] transition cursor-pointer">
+                            Listeme Ekle
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==================== HELPERS ====================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // ==================== INIT ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            createAmbientMotes();
+            loadState();
+            renderViews();
+        });
+    </script>
+</body>
+</html>
