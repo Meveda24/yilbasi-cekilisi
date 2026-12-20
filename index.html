@@ -3,43 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christmas Yılbaşı Çekilişi • 2026</title>
+  <meta name="color-scheme" content="light only" />
+  <title>Yılbaşı Çekilişi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --pine-deep: #122d24;
-      --pine-mid: #1f4739;
-      --pine-soft: #355f4f;
-      --cream: #fbf7ef;
-      --cream-warm: #f3eadb;
-      --paper: #fffdf9;
-      --crimson: #8f222c;
-      --crimson-dark: #63131b;
-      --gold: #c8a258;
-      --gold-light: #e5ca8c;
+      color-scheme: light only;
+      --bg-top: #fdf9f2;
+      --bg-mid: #f7efe2;
+      --bg-bot: #eef3ee;
+      --card: #ffffff;
+      --cream: #fcf7ee;
+      --pine: #1f4d3b;
+      --pine-soft: #2e6650;
+      --crimson: #b52a37;
+      --crimson-deep: #871c26;
+      --gold: #c9a152;
+      --gold-soft: #f0dfb6;
       --ink: #24211c;
       --muted: #6c6356;
-      --border: #dfd1b8;
-      --shadow: 0 18px 45px rgba(18, 45, 36, 0.14);
+      --border: #e5d8c1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: linear-gradient(180deg, #10261e 0%, #17382c 38%, #0e221b 100%);
-      color: var(--ink);
+    html, body {
+      background-color: #fdf9f2;
+      color: #24211c;
       font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
-      padding: 16px 12px 56px;
-      line-height: 1.5;
       overflow-x: hidden;
+    }
+
+    body {
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
+      padding: 16px 12px 60px;
+      line-height: 1.5;
       position: relative;
     }
 
-    /* Yumuşak kar yağışı */
-    .snow-container {
+    /* Hareketli Bokeh Işıklar & Kar Sahnesi */
+    .bg-scene {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -47,154 +53,198 @@
       overflow: hidden;
     }
 
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.45;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .b1 { width: 220px; height: 220px; background: #f6dfad; top: -40px; left: -50px; animation-duration: 13s; }
+    .b2 { width: 190px; height: 190px; background: #f2c8c8; top: 18%; right: -45px; animation-duration: 16s; }
+    .b3 { width: 240px; height: 240px; background: #cde2d6; bottom: 12%; left: -60px; animation-duration: 15s; }
+    .b4 { width: 180px; height: 180px; background: #f7e6bd; bottom: -30px; right: -30px; animation-duration: 12s; }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, 20px) scale(1.12); }
+    }
+
     .snowflake {
       position: absolute;
-      top: -14px;
-      color: rgba(255, 250, 240, 0.65);
+      top: -20px;
       user-select: none;
-      animation: fall linear infinite;
+      animation: snowFall linear infinite;
     }
 
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) translateX(22px) rotate(360deg);
-      }
+    @keyframes snowFall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(108vh) translateX(28px) rotate(360deg); opacity: 0; }
     }
 
-    /* Ana Kart */
+    .twinkle {
+      position: absolute;
+      color: var(--gold);
+      animation: twinkle 3.2s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Ana Çerçeve */
     .app-shell {
       position: relative;
-      z-index: 1;
-      max-width: 780px;
+      z-index: 2;
+      max-width: 760px;
       margin: 0 auto;
-      background: var(--cream);
-      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 28px;
+      border: 1px solid rgba(201, 161, 82, 0.45);
+      box-shadow: 0 22px 55px rgba(31, 77, 59, 0.12);
       overflow: hidden;
-      border: 1px solid rgba(200, 162, 88, 0.55);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
     }
 
-    /* Üst Kış / Papercut Hero Bölümü */
+    /* Üst Kış & Sallanan Süsler Bölümü */
     .hero {
       position: relative;
-      background: linear-gradient(180deg, #122d24 0%, #1e4336 62%, #2b5444 100%);
-      color: var(--cream);
       text-align: center;
-      padding: 34px 20px 88px;
+      padding: 46px 18px 26px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f8efe0 100%);
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
 
-    .hero-stars {
+    .ornaments {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
       pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 14% 22%, var(--gold-light), transparent),
-        radial-gradient(1.5px 1.5px at 28% 12%, #fff8e7, transparent),
-        radial-gradient(2.5px 2.5px at 50% 10%, var(--gold-light), transparent),
-        radial-gradient(1.5px 1.5px at 74% 18%, #fff8e7, transparent),
-        radial-gradient(2px 2px at 88% 28%, var(--gold-light), transparent),
-        radial-gradient(1.5px 1.5px at 82% 10%, #fff8e7, transparent),
-        radial-gradient(1.5px 1.5px at 18% 42%, rgba(255,248,231,0.7), transparent);
-      opacity: 0.9;
     }
 
-    .north-star {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 8px;
-      filter: drop-shadow(0 0 10px rgba(229, 202, 140, 0.7));
+    .ornament {
+      position: absolute;
+      top: -4px;
+      transform-origin: top center;
+      animation: sway 4.2s ease-in-out infinite;
     }
 
-    .hero-eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.28em;
-      font-size: 0.72rem;
-      color: var(--gold-light);
-      font-weight: 700;
-      margin-bottom: 4px;
+    .ornament .string {
+      width: 1.5px;
+      background: var(--gold);
+      margin: 0 auto;
     }
 
-    .hero-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.1rem, 7vw, 2.9rem);
-      color: var(--gold-light);
-      line-height: 1.05;
-      font-weight: 400;
+    .ornament .ball {
+      border-radius: 50%;
+      margin: 0 auto;
+      box-shadow: inset -3px -4px 8px rgba(0,0,0,0.16), 0 6px 14px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .ornament .ball::before {
+      content: "";
+      position: absolute;
+      top: 22%;
+      left: 24%;
+      width: 28%;
+      height: 22%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.65);
+    }
+
+    .o1 { left: 8%; animation-delay: 0s; }
+    .o1 .string { height: 28px; }
+    .o1 .ball { width: 22px; height: 22px; background: radial-gradient(circle at 35% 30%, #e04d5a, var(--crimson)); }
+
+    .o2 { left: 20%; animation-delay: -1.3s; }
+    .o2 .string { height: 44px; }
+    .o2 .ball { width: 16px; height: 16px; background: radial-gradient(circle at 35% 30%, #f7df9c, var(--gold)); }
+
+    .o3 { right: 19%; animation-delay: -2.1s; }
+    .o3 .string { height: 36px; }
+    .o3 .ball { width: 18px; height: 18px; background: radial-gradient(circle at 35% 30%, #4d9174, var(--pine)); }
+
+    .o4 { right: 7%; animation-delay: -0.7s; }
+    .o4 .string { height: 24px; }
+    .o4 .ball { width: 24px; height: 24px; background: radial-gradient(circle at 35% 30%, #e04d5a, var(--crimson)); }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
     }
 
     .hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.9rem, 6vw, 2.75rem);
-      color: #fffdf8;
+      font-size: clamp(2rem, 6.5vw, 2.85rem);
+      color: var(--pine);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-top: -2px;
+      letter-spacing: 0.01em;
     }
 
     .hero-sub {
       font-style: italic;
-      color: #e4ddd0;
-      font-size: 1.05rem;
-      margin-top: 6px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-top: 4px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 14px;
+      gap: 7px;
+      margin-top: 12px;
       padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      background: rgba(251, 247, 239, 0.14);
-      border: 1px solid rgba(229, 202, 140, 0.55);
-      color: #fff8e7;
-      backdrop-filter: blur(4px);
+      font-size: 0.85rem;
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      color: var(--pine);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(31, 77, 59, 0.06);
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #9be8b0;
+      background: #2f9e5b;
+      box-shadow: 0 0 0 3px rgba(47, 158, 91, 0.2);
       display: inline-block;
     }
 
-    .hero-hills {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      width: 100%;
-      height: 78px;
-      display: block;
-    }
-
-    /* İçerik Alanı */
+    /* İçerik */
     .content {
-      padding: 20px 18px 28px;
+      padding: 18px 16px 26px;
     }
 
-    /* Sekmeler - Mobilde Tek Satır / Dengeli */
+    /* Sekmeler */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: var(--cream-warm);
-      padding: 6px;
+      background: #f5ede0;
+      padding: 5px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .tab-btn {
       background: transparent;
       border: none;
-      color: var(--pine-deep);
+      color: var(--pine);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(0.78rem, 2.8vw, 0.96rem);
+      font-size: clamp(0.8rem, 3vw, 0.96rem);
       font-weight: 600;
       padding: 10px 6px;
       border-radius: 12px;
@@ -204,57 +254,58 @@
     }
 
     .tab-btn.active {
-      background: var(--crimson);
-      color: #fffdf9;
-      box-shadow: 0 6px 16px rgba(143, 34, 44, 0.28);
+      background: linear-gradient(135deg, #c93845 0%, var(--crimson) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(181, 42, 55, 0.28);
     }
 
     .panel { display: none; }
-    .panel.active { display: block; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
 
-    /* Sıra Banner */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sıra Kartı */
     .turn-banner {
-      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--pine-mid) 100%);
-      color: var(--cream);
+      background: linear-gradient(135deg, #ffffff 0%, #f6efe3 100%);
+      border: 1px solid var(--gold);
       border-radius: 20px;
-      padding: 18px 16px;
+      padding: 16px;
       text-align: center;
-      border: 1px solid rgba(200, 162, 88, 0.55);
-      box-shadow: 0 12px 26px rgba(18, 45, 36, 0.18);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(201, 161, 82, 0.14);
     }
 
     .turn-kicker {
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       font-size: 0.72rem;
-      color: var(--gold-light);
+      color: var(--crimson);
       font-weight: 700;
     }
 
     .turn-banner h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
-      color: #fffdf8;
-      font-weight: 700;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      color: var(--pine);
       margin: 2px 0;
     }
 
     .turn-banner p {
-      color: #e4ddd0;
+      color: var(--muted);
       font-size: 1rem;
     }
 
-    /* Balmumu Mühür & Zarf Sahnesi */
+    /* Balmumu Mühür Sahnesi */
     .envelope-stage {
       text-align: center;
-      padding: 28px 18px;
+      padding: 28px 16px;
       border-radius: 22px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(circle at top, #fffdf8 0%, #f5ece0 100%);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), var(--shadow);
-      margin-bottom: 22px;
+      border: 1px dashed var(--gold);
+      background: linear-gradient(180deg, #fffdf9 0%, #faf2e4 100%);
+      margin-bottom: 20px;
     }
 
     .wax-seal {
@@ -262,32 +313,39 @@
       height: 96px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #c03440, var(--crimson) 64%, var(--crimson-dark));
-      border: 3px solid var(--gold-light);
-      color: #fff7e3;
+      background: radial-gradient(circle at 30% 28%, #df4b59, var(--crimson) 64%, var(--crimson-deep));
+      border: 3px solid var(--gold-soft);
+      color: #fffaf0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.3rem;
-      box-shadow: 0 12px 26px rgba(143, 34, 44, 0.36);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: sealPulse 2.4s ease-in-out infinite;
     }
 
-    .wax-seal:active { transform: scale(0.95); }
-    .wax-seal:hover { transform: scale(1.05); }
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow: 0 10px 22px rgba(181, 42, 55, 0.28), 0 0 0 0 rgba(201, 161, 82, 0.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 14px 28px rgba(181, 42, 55, 0.36), 0 0 0 10px rgba(201, 161, 82, 0);
+        transform: scale(1.04);
+      }
+    }
 
     .result-box {
       padding: 20px 14px;
       border-radius: 16px;
       border: 1px solid var(--gold);
-      background: var(--paper);
+      background: #ffffff;
     }
 
     .result-label {
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       font-size: 0.74rem;
       color: var(--crimson);
       font-weight: 700;
@@ -295,8 +353,8 @@
 
     .result-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.85rem, 6vw, 2.3rem);
-      color: var(--pine-deep);
+      font-size: clamp(1.9rem, 6vw, 2.35rem);
+      color: var(--pine);
       margin: 6px 0;
     }
 
@@ -311,14 +369,14 @@
 
     .section-title h3 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--pine-deep);
+      color: var(--pine);
       font-size: 1.15rem;
     }
 
     .section-count {
       font-size: 0.9rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .participants-grid {
@@ -339,26 +397,26 @@
       border-radius: 14px;
       padding: 12px 10px;
       text-align: center;
-      background: var(--paper);
-      box-shadow: 0 4px 12px rgba(18, 45, 36, 0.04);
-      transition: all 0.2s ease;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(31, 77, 59, 0.04);
+      transition: transform 0.2s ease;
     }
 
     .person-chip.current {
       border: 2px solid var(--crimson);
-      background: #fdf2ef;
-      box-shadow: 0 8px 18px rgba(143, 34, 44, 0.14);
+      background: #fff4f2;
+      box-shadow: 0 8px 18px rgba(181, 42, 55, 0.14);
     }
 
     .person-chip.done {
-      background: #efe7d9;
+      background: #f3ede2;
       opacity: 0.72;
     }
 
     .person-name {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.02rem;
-      color: var(--pine-deep);
+      color: var(--pine);
       font-weight: 700;
       line-height: 1.2;
     }
@@ -376,38 +434,34 @@
 
     /* Butonlar */
     .btn {
-      background: var(--pine-deep);
-      color: #fffdf8;
+      background: var(--pine);
+      color: #ffffff;
       border: none;
       border-radius: 999px;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 0.94rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
       padding: 11px 24px;
       cursor: pointer;
       transition: all 0.2s ease;
       margin: 4px;
-      box-shadow: 0 6px 14px rgba(18, 45, 36, 0.18);
+      box-shadow: 0 6px 14px rgba(31, 77, 59, 0.16);
     }
 
-    .btn:hover { background: var(--pine-mid); }
+    .btn:hover { background: var(--pine-soft); }
 
     .btn.crimson {
-      background: linear-gradient(135deg, #a32632 0%, var(--crimson) 100%);
-      box-shadow: 0 8px 18px rgba(143, 34, 44, 0.28);
+      background: linear-gradient(135deg, #c93845 0%, var(--crimson) 100%);
+      box-shadow: 0 8px 18px rgba(181, 42, 55, 0.25);
     }
 
-    .btn.crimson:hover { opacity: 0.94; }
-
     .btn.gold {
-      background: linear-gradient(135deg, #d7b269 0%, #b88e3f 100%);
-      color: #fffdf8;
-      box-shadow: 0 8px 18px rgba(200, 162, 88, 0.28);
+      background: linear-gradient(135deg, #dab76c 0%, #bd9342 100%);
+      color: #ffffff;
     }
 
     .btn.secondary {
-      background: transparent;
+      background: #ffffff;
       color: var(--crimson);
       border: 1px solid var(--crimson);
       box-shadow: none;
@@ -415,7 +469,7 @@
 
     .btn.small {
       padding: 8px 16px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     .toolbar {
@@ -432,27 +486,27 @@
     .card-box {
       border: 1px solid var(--border);
       border-radius: 18px;
-      background: var(--paper);
+      background: #ffffff;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(18, 45, 36, 0.05);
+      box-shadow: 0 6px 16px rgba(31, 77, 59, 0.04);
     }
 
     .card-box h3 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--pine-deep);
+      color: var(--pine);
       font-size: 1.2rem;
       margin-bottom: 10px;
     }
 
     .suggestion-box {
-      background: var(--cream-warm);
+      background: #faf3e6;
       border-left: 4px solid var(--crimson);
       border-radius: 10px;
       padding: 14px 16px;
       margin: 10px 0 12px;
       font-size: 1.1rem;
-      color: var(--pine-deep);
+      color: var(--pine);
       font-weight: 600;
     }
 
@@ -487,7 +541,7 @@
       align-items: center;
       gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid #e9dfd0;
+      border-bottom: 1px solid #ece3d5;
     }
 
     .wish-item:last-child { border-bottom: none; }
@@ -499,9 +553,9 @@
     }
 
     .error-note {
-      background: #f9ecec;
-      border: 1px solid #d4a3a3;
-      color: #6b1f1f;
+      background: #fff0f0;
+      border: 1px solid #e0a6a6;
+      color: #822020;
       padding: 12px;
       border-radius: 12px;
       margin-bottom: 16px;
@@ -511,42 +565,28 @@
   </style>
 </head>
 <body>
-  <div class="snow-container" id="snow"></div>
+  <!-- Hareketli arka plan: bokeh + kar + yıldızlar -->
+  <div class="bg-scene" id="bgScene">
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+  </div>
 
   <main class="app-shell">
-    <!-- Kış Manzaralı Hero -->
     <header class="hero">
-      <div class="hero-stars"></div>
+      <div class="ornaments" aria-hidden="true">
+        <div class="ornament o1"><div class="string"></div><div class="ball"></div></div>
+        <div class="ornament o2"><div class="string"></div><div class="ball"></div></div>
+        <div class="ornament o3"><div class="string"></div><div class="ball"></div></div>
+        <div class="ornament o4"><div class="string"></div><div class="ball"></div></div>
+      </div>
 
-      <svg class="north-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 2L37.5 26.5L62 32L37.5 37.5L32 62L26.5 37.5L2 32L26.5 26.5L32 2Z" fill="#e5ca8c"/>
-        <circle cx="32" cy="32" r="4" fill="#fffdf8"/>
-      </svg>
-
-      <div class="hero-eyebrow">Christmas Edition • 2026</div>
-      <div class="hero-script">Happy Holidays</div>
       <h1>Yılbaşı Çekilişi</h1>
       <p class="hero-sub" id="subtitleText">17 Katılımcı ile Canlı Çekiliş</p>
       <div class="status-pill" id="syncStatus">
         <span class="status-dot"></span> Canlı havuza bağlanılıyor…
       </div>
-
-      <!-- Kâğıt Kesme (Papercut) Tepeler & Çam Ağaçları -->
-      <svg class="hero-hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,78 C190,26 360,96 580,58 C800,20 980,82 1200,40 L1200,120 L0,120 Z" fill="#efe6d6"/>
-        <polygon points="105,64 82,98 128,98" fill="#355f4f"/>
-        <polygon points="105,46 86,78 124,78" fill="#254c3e"/>
-        <polygon points="165,68 147,96 183,96" fill="#477261"/>
-        <polygon points="1055,58 1030,96 1080,96" fill="#355f4f"/>
-        <polygon points="1055,38 1034,72 1076,72" fill="#1f4739"/>
-        <polygon points="1115,64 1096,95 1134,95" fill="#477261"/>
-        <!-- Minik sıcak pencereli kış evi -->
-        <rect x="860" y="64" width="38" height="28" rx="2" fill="#fffaf0"/>
-        <polygon points="854,65 879,44 904,65" fill="#8f222c"/>
-        <rect x="871" y="72" width="7" height="8" rx="1" fill="#e5b869"/>
-        <rect x="884" y="72" width="7" height="8" rx="1" fill="#e5b869"/>
-        <path d="M0,96 C260,64 460,118 760,84 C960,62 1090,94 1200,76 L1200,120 L0,120 Z" fill="#fbf7ef"/>
-      </svg>
     </header>
 
     <div class="content">
@@ -625,18 +665,32 @@
       getDoc
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Kar yağışı efekti
-    const snowContainer = document.getElementById("snow");
-    const flakes = ["❄", "❅", "❆", "•"];
-    for (let i = 0; i < 24; i++) {
+    // Hareketli kar taneleri ve parlayan yıldızlar
+    const bgScene = document.getElementById("bgScene");
+    const flakes = ["❄", "❅", "❆", "✦", "•"];
+    const flakeColors = ["#c9a152", "#b52a37", "#2e6650", "#d4b46c", "#9ab5a8"];
+
+    for (let i = 0; i < 32; i++) {
       const el = document.createElement("span");
       el.className = "snowflake";
       el.textContent = flakes[i % flakes.length];
+      el.style.color = flakeColors[i % flakeColors.length];
       el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (9 + Math.random() * 11) + "px";
-      el.style.animationDuration = (9 + Math.random() * 10) + "s";
+      el.style.fontSize = (9 + Math.random() * 13) + "px";
+      el.style.animationDuration = (7 + Math.random() * 11) + "s";
       el.style.animationDelay = (-Math.random() * 12) + "s";
-      snowContainer.appendChild(el);
+      bgScene.appendChild(el);
+    }
+
+    for (let i = 0; i < 12; i++) {
+      const star = document.createElement("span");
+      star.className = "twinkle";
+      star.textContent = "✦";
+      star.style.left = (4 + Math.random() * 92) + "vw";
+      star.style.top = (4 + Math.random() * 90) + "vh";
+      star.style.fontSize = (8 + Math.random() * 10) + "px";
+      star.style.animationDelay = (Math.random() * 3.5) + "s";
+      bgScene.appendChild(star);
     }
 
     const firebaseConfig = {
@@ -800,7 +854,7 @@
     function renderAll() {
       const names = state.participants;
       const doneCount = Object.keys(state.drawnBy || {}).length;
-      subtitleText.textContent = `${names.length} Katılımcı ile Christmas Çekilişi`;
+      subtitleText.textContent = `${names.length} Katılımcı ile Canlı Çekiliş`;
       progressText.textContent = `${doneCount} / ${names.length} tamamlandı`;
 
       ownerSelect.innerHTML = "";
@@ -844,7 +898,7 @@
           <p>Herkes kendi gizli zarfını açtı ve eşleşmeler kaydedildi.</p>
         `;
         envelopeStage.innerHTML = `
-          <div style="font-size:1.25rem; color:var(--pine-deep); font-weight:600; margin-bottom:6px;">
+          <div style="font-size:1.25rem; color:var(--pine); font-weight:700; margin-bottom:6px;">
             Tüm isimler havuzdan çekildi.
           </div>
           <p style="color:var(--muted);">Yeni bir çekiliş başlatmak için aşağıdaki sıfırlama butonunu kullanabilirsiniz.</p>
