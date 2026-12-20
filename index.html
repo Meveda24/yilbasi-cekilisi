@@ -11,191 +11,185 @@
   <style>
     :root {
       color-scheme: light only;
-      --bg-top: #fdf9f2;
-      --bg-mid: #f7efe2;
-      --bg-bot: #eef3ee;
-      --card: #ffffff;
-      --cream: #fcf7ee;
-      --pine: #1f4d3b;
-      --pine-soft: #2e6650;
-      --crimson: #b52a37;
-      --crimson-deep: #871c26;
-      --gold: #c9a152;
-      --gold-soft: #f0dfb6;
-      --ink: #24211c;
-      --muted: #6c6356;
-      --border: #e5d8c1;
+      --night-1: #0c1f2e;
+      --night-2: #15343f;
+      --pine: #194235;
+      --pine-light: #275e4b;
+      --crimson: #b32634;
+      --crimson-dark: #821722;
+      --gold: #d4ab5a;
+      --gold-light: #f3dfa9;
+      --snow: #fcfaf5;
+      --cream: #f5efe3;
+      --ink: #22201c;
+      --muted: #696155;
+      --border: #e3d6be;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background-color: #fdf9f2;
-      color: #24211c;
-      font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #102735 0%, #173836 32%, #efe8dc 62%, #f9f5ee 100%);
       overflow-x: hidden;
     }
 
-    body {
-      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
-      padding: 16px 12px 60px;
-      line-height: 1.5;
-      position: relative;
-    }
-
-    /* Hareketli Bokeh Işıklar & Kar Sahnesi */
-    .bg-scene {
+    /* Gerçekçi kar yağışı canvas'ı */
+    #snowCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+      z-index: 3;
     }
 
-    .bokeh {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(28px);
-      opacity: 0.45;
-      animation: drift 14s ease-in-out infinite alternate;
-    }
-
-    .b1 { width: 220px; height: 220px; background: #f6dfad; top: -40px; left: -50px; animation-duration: 13s; }
-    .b2 { width: 190px; height: 190px; background: #f2c8c8; top: 18%; right: -45px; animation-duration: 16s; }
-    .b3 { width: 240px; height: 240px; background: #cde2d6; bottom: 12%; left: -60px; animation-duration: 15s; }
-    .b4 { width: 180px; height: 180px; background: #f7e6bd; bottom: -30px; right: -30px; animation-duration: 12s; }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(26px, 20px) scale(1.12); }
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -20px;
-      user-select: none;
-      animation: snowFall linear infinite;
-    }
-
-    @keyframes snowFall {
-      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.9; }
-      88% { opacity: 0.85; }
-      100% { transform: translateY(108vh) translateX(28px) rotate(360deg); opacity: 0; }
-    }
-
-    .twinkle {
-      position: absolute;
-      color: var(--gold);
-      animation: twinkle 3.2s ease-in-out infinite;
-      user-select: none;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.25); }
-    }
-
-    /* Ana Çerçeve */
     .app-shell {
       position: relative;
       z-index: 2;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 28px;
-      border: 1px solid rgba(201, 161, 82, 0.45);
-      box-shadow: 0 22px 55px rgba(31, 77, 59, 0.12);
+      background: var(--snow);
+      box-shadow: 0 28px 70px rgba(7, 19, 28, 0.42);
       overflow: hidden;
     }
 
-    /* Üst Kış & Sallanan Süsler Bölümü */
+    @media (min-width: 780px) {
+      body { padding: 24px 16px 60px; }
+      .app-shell {
+        border-radius: 28px;
+        border: 1px solid rgba(212, 171, 90, 0.5);
+      }
+    }
+
+    /* Üst Masalsı Kış & Noel Köyü Sahnesi */
     .hero {
       position: relative;
+      background: radial-gradient(circle at 76% 24%, #2a5360 0%, var(--night-2) 38%, var(--night-1) 100%);
+      color: #fffdf8;
       text-align: center;
-      padding: 46px 18px 26px;
-      background: linear-gradient(180deg, #fffdf8 0%, #f8efe0 100%);
-      border-bottom: 1px solid var(--border);
+      padding: 28px 18px 155px;
       overflow: hidden;
     }
 
-    .ornaments {
+    /* Peri ışıkları (string lights) */
+    .fairy-lights {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 82px;
+      height: 36px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
       pointer-events: none;
+      z-index: 2;
     }
 
-    .ornament {
-      position: absolute;
-      top: -4px;
-      transform-origin: top center;
-      animation: sway 4.2s ease-in-out infinite;
-    }
-
-    .ornament .string {
-      width: 1.5px;
-      background: var(--gold);
-      margin: 0 auto;
-    }
-
-    .ornament .ball {
-      border-radius: 50%;
-      margin: 0 auto;
-      box-shadow: inset -3px -4px 8px rgba(0,0,0,0.16), 0 6px 14px rgba(0,0,0,0.12);
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 60% 60%;
       position: relative;
+      margin-top: 8px;
+      animation: glowBulb 2.2s ease-in-out infinite alternate;
     }
 
-    .ornament .ball::before {
+    .bulb::before {
       content: "";
       position: absolute;
-      top: 22%;
-      left: 24%;
-      width: 28%;
-      height: 22%;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.65);
+      top: -5px;
+      left: 2px;
+      width: 6px;
+      height: 5px;
+      background: #2c2a26;
+      border-radius: 2px 2px 0 0;
     }
 
-    .o1 { left: 8%; animation-delay: 0s; }
-    .o1 .string { height: 28px; }
-    .o1 .ball { width: 22px; height: 22px; background: radial-gradient(circle at 35% 30%, #e04d5a, var(--crimson)); }
+    .bulb.gold { background: #ffe49c; box-shadow: 0 0 12px 3px rgba(255, 224, 130, 0.85); }
+    .bulb.red { background: #ff6b78; box-shadow: 0 0 12px 3px rgba(255, 92, 108, 0.8); animation-delay: -0.7s; }
+    .bulb.green { background: #7be8a8; box-shadow: 0 0 12px 3px rgba(102, 232, 155, 0.75); animation-delay: -1.3s; }
 
-    .o2 { left: 20%; animation-delay: -1.3s; }
-    .o2 .string { height: 44px; }
-    .o2 .ball { width: 16px; height: 16px; background: radial-gradient(circle at 35% 30%, #f7df9c, var(--gold)); }
+    @keyframes glowBulb {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
 
-    .o3 { right: 19%; animation-delay: -2.1s; }
-    .o3 .string { height: 36px; }
-    .o3 .ball { width: 18px; height: 18px; background: radial-gradient(circle at 35% 30%, #4d9174, var(--pine)); }
+    /* Dolunay & Kayan Kızak */
+    .moon {
+      position: absolute;
+      top: 38px;
+      right: 12%;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffef5 0%, #f5e6bf 65%, #e3cb8f 100%);
+      box-shadow: 0 0 40px 12px rgba(245, 230, 191, 0.35);
+      z-index: 1;
+    }
 
-    .o4 { right: 7%; animation-delay: -0.7s; }
-    .o4 .string { height: 24px; }
-    .o4 .ball { width: 24px; height: 24px; background: radial-gradient(circle at 35% 30%, #e04d5a, var(--crimson)); }
+    .sleigh-track {
+      position: absolute;
+      top: 48px;
+      left: -180px;
+      width: 160px;
+      z-index: 2;
+      opacity: 0.92;
+      animation: flySleigh 22s linear infinite;
+    }
 
-    @keyframes sway {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
+    @keyframes flySleigh {
+      0% { transform: translateX(0) translateY(0); }
+      25% { transform: translateX(35vw) translateY(-10px); }
+      50% { transform: translateX(70vw) translateY(4px); }
+      75% { transform: translateX(105vw) translateY(-12px); }
+      100% { transform: translateX(145vw) translateY(0); }
+    }
+
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 24%, #fff8e2, transparent),
+        radial-gradient(1.5px 1.5px at 26% 16%, var(--gold-light), transparent),
+        radial-gradient(2px 2px at 42% 28%, #fff8e2, transparent),
+        radial-gradient(1.5px 1.5px at 58% 14%, var(--gold-light), transparent),
+        radial-gradient(2px 2px at 72% 32%, #fff8e2, transparent),
+        radial-gradient(1.5px 1.5px at 88% 20%, var(--gold-light), transparent),
+        radial-gradient(1.5px 1.5px at 20% 44%, rgba(255,248,226,0.7), transparent),
+        radial-gradient(2px 2px at 64% 40%, rgba(255,248,226,0.75), transparent);
+      animation: twinkleSky 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkleSky {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 4;
+      margin-top: 22px;
     }
 
     .hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 6.5vw, 2.85rem);
-      color: var(--pine);
+      font-size: clamp(2.15rem, 7vw, 3.1rem);
+      color: #fffdf7;
       font-weight: 700;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
       letter-spacing: 0.01em;
     }
 
     .hero-sub {
       font-style: italic;
-      color: var(--muted);
-      font-size: 1.08rem;
+      color: #f3e8d2;
+      font-size: 1.12rem;
       margin-top: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
 
     .status-pill {
@@ -203,28 +197,51 @@
       align-items: center;
       gap: 7px;
       margin-top: 12px;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      background: #fffdf8;
-      border: 1px solid var(--border);
-      color: var(--pine);
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(31, 77, 59, 0.06);
+      background: rgba(255, 253, 248, 0.16);
+      border: 1px solid rgba(243, 223, 169, 0.55);
+      color: #fffdf7;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #2f9e5b;
-      box-shadow: 0 0 0 3px rgba(47, 158, 91, 0.2);
+      background: #6ee79c;
+      box-shadow: 0 0 8px #6ee79c;
       display: inline-block;
     }
 
-    /* İçerik */
+    /* Katmanlı Noel Köyü SVG */
+    .village-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 145px;
+      z-index: 3;
+      display: block;
+    }
+
+    .window-glow {
+      animation: windowFlicker 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes windowFlicker {
+      0% { opacity: 0.78; }
+      100% { opacity: 1; }
+    }
+
+    /* İçerik Alanı */
     .content {
-      padding: 18px 16px 26px;
+      padding: 18px 16px 34px;
+      background: linear-gradient(180deg, var(--snow) 0%, #f4eee2 100%);
     }
 
     /* Sekmeler */
@@ -232,11 +249,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: #f5ede0;
-      padding: 5px;
-      border-radius: 16px;
+      background: #ede4d4;
+      padding: 6px;
+      border-radius: 18px;
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 2px 6px rgba(25, 66, 53, 0.05);
     }
 
     .tab-btn {
@@ -245,107 +263,112 @@
       color: var(--pine);
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(0.8rem, 3vw, 0.96rem);
-      font-weight: 600;
-      padding: 10px 6px;
-      border-radius: 12px;
+      font-weight: 700;
+      padding: 11px 6px;
+      border-radius: 13px;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.24s ease;
       white-space: nowrap;
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #c93845 0%, var(--crimson) 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(181, 42, 55, 0.28);
+      background: linear-gradient(135deg, #c93442 0%, var(--crimson) 100%);
+      color: #fffdf8;
+      box-shadow: 0 8px 18px rgba(179, 38, 52, 0.3);
     }
 
     .panel { display: none; }
-    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    .panel.active { display: block; animation: riseIn 0.28s ease; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Sıra Kartı */
     .turn-banner {
-      background: linear-gradient(135deg, #ffffff 0%, #f6efe3 100%);
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 16px;
+      background: linear-gradient(135deg, var(--pine) 0%, var(--pine-light) 100%);
+      color: #fffdf8;
+      border-radius: 22px;
+      padding: 18px 16px;
       text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(201, 161, 82, 0.14);
+      border: 1px solid rgba(212, 171, 90, 0.55);
+      box-shadow: 0 14px 30px rgba(25, 66, 53, 0.2);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
     }
 
     .turn-kicker {
       text-transform: uppercase;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       font-size: 0.72rem;
-      color: var(--crimson);
+      color: var(--gold-light);
       font-weight: 700;
     }
 
     .turn-banner h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.5rem, 5vw, 1.9rem);
-      color: var(--pine);
+      font-size: clamp(1.55rem, 5.2vw, 2rem);
+      color: #ffffff;
       margin: 2px 0;
     }
 
     .turn-banner p {
-      color: var(--muted);
-      font-size: 1rem;
+      color: #e6dfd1;
+      font-size: 1.02rem;
     }
 
-    /* Balmumu Mühür Sahnesi */
+    /* Balmumu Mühür & Hediye Zarfı Sahnesi */
     .envelope-stage {
       text-align: center;
-      padding: 28px 16px;
-      border-radius: 22px;
-      border: 1px dashed var(--gold);
-      background: linear-gradient(180deg, #fffdf9 0%, #faf2e4 100%);
-      margin-bottom: 20px;
+      padding: 30px 18px;
+      border-radius: 24px;
+      border: 1.5px solid var(--gold);
+      background:
+        radial-gradient(circle at top, #ffffff 0%, #faf2e4 100%);
+      box-shadow: 0 16px 34px rgba(179, 38, 52, 0.08);
+      margin-bottom: 22px;
     }
 
     .wax-seal {
-      width: 96px;
-      height: 96px;
+      width: 100px;
+      height: 100px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #df4b59, var(--crimson) 64%, var(--crimson-deep));
-      border: 3px solid var(--gold-soft);
-      color: #fffaf0;
+      background: radial-gradient(circle at 30% 26%, #e04654, var(--crimson) 64%, var(--crimson-dark));
+      border: 3px solid var(--gold-light);
+      color: #fff9ec;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.3rem;
       cursor: pointer;
-      animation: sealPulse 2.4s ease-in-out infinite;
+      animation: sealGlow 2.4s ease-in-out infinite;
     }
 
-    @keyframes sealPulse {
+    @keyframes sealGlow {
       0%, 100% {
-        box-shadow: 0 10px 22px rgba(181, 42, 55, 0.28), 0 0 0 0 rgba(201, 161, 82, 0.45);
+        box-shadow: 0 12px 24px rgba(179, 38, 52, 0.34), 0 0 0 0 rgba(212, 171, 90, 0.5);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 14px 28px rgba(181, 42, 55, 0.36), 0 0 0 10px rgba(201, 161, 82, 0);
-        transform: scale(1.04);
+        box-shadow: 0 16px 32px rgba(179, 38, 52, 0.42), 0 0 0 12px rgba(212, 171, 90, 0);
+        transform: scale(1.05);
       }
     }
 
     .result-box {
-      padding: 20px 14px;
-      border-radius: 16px;
+      padding: 22px 14px;
+      border-radius: 18px;
       border: 1px solid var(--gold);
       background: #ffffff;
+      box-shadow: 0 10px 24px rgba(25, 66, 53, 0.08);
     }
 
     .result-label {
       text-transform: uppercase;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       font-size: 0.74rem;
       color: var(--crimson);
       font-weight: 700;
@@ -353,12 +376,12 @@
 
     .result-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.9rem, 6vw, 2.35rem);
+      font-size: clamp(1.9rem, 6vw, 2.4rem);
       color: var(--pine);
       margin: 6px 0;
     }
 
-    /* Katılımcı Grid */
+    /* Katılımcılar Grid */
     .section-title {
       display: flex;
       justify-content: space-between;
@@ -370,13 +393,16 @@
     .section-title h3 {
       font-family: 'Playfair Display', Georgia, serif;
       color: var(--pine);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
     }
 
     .section-count {
       font-size: 0.9rem;
-      color: var(--muted);
+      color: var(--crimson);
       font-weight: 700;
+      background: #f9eaea;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .participants-grid {
@@ -394,28 +420,29 @@
 
     .person-chip {
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
+      border-radius: 16px;
+      padding: 13px 10px;
       text-align: center;
       background: #ffffff;
-      box-shadow: 0 4px 12px rgba(31, 77, 59, 0.04);
-      transition: transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(25, 66, 53, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .person-chip.current {
       border: 2px solid var(--crimson);
-      background: #fff4f2;
-      box-shadow: 0 8px 18px rgba(181, 42, 55, 0.14);
+      background: linear-gradient(180deg, #fff6f4 0%, #ffffff 100%);
+      box-shadow: 0 10px 20px rgba(179, 38, 52, 0.16);
+      transform: translateY(-2px);
     }
 
     .person-chip.done {
-      background: #f3ede2;
+      background: #eee7da;
       opacity: 0.72;
     }
 
     .person-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       color: var(--pine);
       font-weight: 700;
       line-height: 1.2;
@@ -445,18 +472,18 @@
       cursor: pointer;
       transition: all 0.2s ease;
       margin: 4px;
-      box-shadow: 0 6px 14px rgba(31, 77, 59, 0.16);
+      box-shadow: 0 6px 14px rgba(25, 66, 53, 0.18);
     }
 
-    .btn:hover { background: var(--pine-soft); }
+    .btn:hover { background: var(--pine-light); }
 
     .btn.crimson {
-      background: linear-gradient(135deg, #c93845 0%, var(--crimson) 100%);
-      box-shadow: 0 8px 18px rgba(181, 42, 55, 0.25);
+      background: linear-gradient(135deg, #c93442 0%, var(--crimson) 100%);
+      box-shadow: 0 8px 18px rgba(179, 38, 52, 0.28);
     }
 
     .btn.gold {
-      background: linear-gradient(135deg, #dab76c 0%, #bd9342 100%);
+      background: linear-gradient(135deg, #e0bd72 0%, #be9440 100%);
       color: #ffffff;
     }
 
@@ -469,7 +496,7 @@
 
     .btn.small {
       padding: 8px 16px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .toolbar {
@@ -489,7 +516,7 @@
       background: #ffffff;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 16px rgba(31, 77, 59, 0.04);
+      box-shadow: 0 6px 18px rgba(25, 66, 53, 0.05);
     }
 
     .card-box h3 {
@@ -502,7 +529,7 @@
     .suggestion-box {
       background: #faf3e6;
       border-left: 4px solid var(--crimson);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px 16px;
       margin: 10px 0 12px;
       font-size: 1.1rem;
@@ -565,28 +592,90 @@
   </style>
 </head>
 <body>
-  <!-- Hareketli arka plan: bokeh + kar + yıldızlar -->
-  <div class="bg-scene" id="bgScene">
-    <div class="bokeh b1"></div>
-    <div class="bokeh b2"></div>
-    <div class="bokeh b3"></div>
-    <div class="bokeh b4"></div>
-  </div>
+  <canvas id="snowCanvas"></canvas>
 
   <main class="app-shell">
     <header class="hero">
-      <div class="ornaments" aria-hidden="true">
-        <div class="ornament o1"><div class="string"></div><div class="ball"></div></div>
-        <div class="ornament o2"><div class="string"></div><div class="ball"></div></div>
-        <div class="ornament o3"><div class="string"></div><div class="ball"></div></div>
-        <div class="ornament o4"><div class="string"></div><div class="ball"></div></div>
+      <!-- Yanıp sönen peri ışıkları -->
+      <div class="fairy-lights" aria-hidden="true">
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb green"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb green"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb green"></span>
       </div>
 
-      <h1>Yılbaşı Çekilişi</h1>
-      <p class="hero-sub" id="subtitleText">17 Katılımcı ile Canlı Çekiliş</p>
-      <div class="status-pill" id="syncStatus">
-        <span class="status-dot"></span> Canlı havuza bağlanılıyor…
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+
+      <!-- Gökyüzünde süzülen kızak silüeti -->
+      <svg class="sleigh-track" viewBox="0 0 220 60" fill="none" aria-hidden="true">
+        <path d="M18 40 C26 40, 32 45, 52 45 L72 45 C78 45, 82 40, 82 35 L68 35 L65 26 L44 26 L38 35 L18 35 Z" fill="#fff7e2"/>
+        <circle cx="52" cy="21" r="6" fill="#fff7e2"/>
+        <path d="M48 16 L58 10 L57 18 Z" fill="#b32634"/>
+        <line x1="82" y1="36" x2="128" y2="30" stroke="#f3dfa9" stroke-width="1.4"/>
+        <line x1="128" y1="30" x2="174" y2="26" stroke="#f3dfa9" stroke-width="1.4"/>
+        <!-- Geyik 1 -->
+        <ellipse cx="136" cy="31" rx="11" ry="6" fill="#fff7e2"/>
+        <rect x="143" y="21" width="4" height="9" fill="#fff7e2"/>
+        <circle cx="147" cy="20" r="4" fill="#fff7e2"/>
+        <path d="M145 16 L142 10 M147 16 L151 10" stroke="#fff7e2" stroke-width="1.5"/>
+        <!-- Geyik 2 -->
+        <ellipse cx="182" cy="27" rx="11" ry="6" fill="#fff7e2"/>
+        <rect x="189" y="17" width="4" height="9" fill="#fff7e2"/>
+        <circle cx="193" cy="16" r="4" fill="#fff7e2"/>
+        <path d="M191 12 L188 6 M193 12 L197 6" stroke="#fff7e2" stroke-width="1.5"/>
+      </svg>
+
+      <div class="hero-text">
+        <h1>Yılbaşı Çekilişi</h1>
+        <p class="hero-sub" id="subtitleText">17 Katılımcı ile Canlı Çekiliş</p>
+        <div class="status-pill" id="syncStatus">
+          <span class="status-dot"></span> Canlı havuza bağlanılıyor…
+        </div>
       </div>
+
+      <!-- Katmanlı Noel Köyü & Karlı Tepeler -->
+      <svg class="village-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Arka tepe -->
+        <path d="M0,108 C220,52 440,126 690,78 C920,34 1080,104 1200,72 L1200,180 L0,180 Z" fill="#dce6e2"/>
+        <!-- Çam ağaçları arka -->
+        <g fill="#1c493a">
+          <polygon points="90,82 62,130 118,130"/>
+          <polygon points="90,56 68,96 112,96"/>
+          <polygon points="150,92 128,132 172,132"/>
+          <polygon points="1030,78 1002,130 1058,130"/>
+          <polygon points="1030,50 1008,92 1052,92"/>
+          <polygon points="1102,88 1078,132 1126,132"/>
+        </g>
+        <!-- Sol sıcak ışıklı kış evi -->
+        <rect x="235" y="96" width="76" height="48" rx="3" fill="#fffaf0"/>
+        <polygon points="222,98 273,60 324,98" fill="#b32634"/>
+        <rect x="292" y="64" width="12" height="22" fill="#821722"/>
+        <rect class="window-glow" x="250" y="108" width="16" height="16" rx="2" fill="#ffd978"/>
+        <rect class="window-glow" x="280" y="108" width="16" height="16" rx="2" fill="#ffd978"/>
+        <!-- Sağ sıcak ışıklı kış evi -->
+        <rect x="850" y="90" width="90" height="54" rx="3" fill="#fffaf0"/>
+        <polygon points="836,92 895,52 954,92" fill="#b32634"/>
+        <rect x="918" y="58" width="13" height="22" fill="#821722"/>
+        <rect class="window-glow" x="866" y="104" width="16" height="18" rx="2" fill="#ffd978"/>
+        <rect class="window-glow" x="890" y="104" width="16" height="18" rx="2" fill="#ffd978"/>
+        <rect class="window-glow" x="914" y="104" width="14" height="18" rx="2" fill="#ffd978"/>
+        <!-- Ön parlak çam ağacı (ortaya yakın) -->
+        <polygon points="595,88 564,142 626,142" fill="#194235"/>
+        <polygon points="595,62 570,108 620,108" fill="#235c49"/>
+        <circle cx="595" cy="58" r="5" fill="#f3dfa9"/>
+        <circle cx="585" cy="96" r="3.5" fill="#e04654"/>
+        <circle cx="606" cy="112" r="3.5" fill="#f3dfa9"/>
+        <circle cx="582" cy="126" r="3.5" fill="#f3dfa9"/>
+        <circle cx="609" cy="130" r="3.5" fill="#e04654"/>
+        <!-- Ön kar tepesi -->
+        <path d="M0,140 C260,104 490,158 760,124 C970,98 1100,136 1200,118 L1200,180 L0,180 Z" fill="#fcfaf5"/>
+      </svg>
     </header>
 
     <div class="content">
@@ -665,33 +754,45 @@
       getDoc
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Hareketli kar taneleri ve parlayan yıldızlar
-    const bgScene = document.getElementById("bgScene");
-    const flakes = ["❄", "❅", "❆", "✦", "•"];
-    const flakeColors = ["#c9a152", "#b52a37", "#2e6650", "#d4b46c", "#9ab5a8"];
+    // Gerçekçi çok katmanlı kar yağışı (Canvas)
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
 
-    for (let i = 0; i < 32; i++) {
-      const el = document.createElement("span");
-      el.className = "snowflake";
-      el.textContent = flakes[i % flakes.length];
-      el.style.color = flakeColors[i % flakeColors.length];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (9 + Math.random() * 13) + "px";
-      el.style.animationDuration = (7 + Math.random() * 11) + "s";
-      el.style.animationDelay = (-Math.random() * 12) + "s";
-      bgScene.appendChild(el);
-    }
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
 
-    for (let i = 0; i < 12; i++) {
-      const star = document.createElement("span");
-      star.className = "twinkle";
-      star.textContent = "✦";
-      star.style.left = (4 + Math.random() * 92) + "vw";
-      star.style.top = (4 + Math.random() * 90) + "vh";
-      star.style.fontSize = (8 + Math.random() * 10) + "px";
-      star.style.animationDelay = (Math.random() * 3.5) + "s";
-      bgScene.appendChild(star);
+    const flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.8 + 1.2,
+      speedY: Math.random() * 1.1 + 0.45,
+      speedX: (Math.random() - 0.5) * 0.6,
+      opacity: Math.random() * 0.6 + 0.35
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach(f => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 253, 245, ${f.opacity})`;
+        ctx.fill();
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.015) * 0.3;
+        if (f.y > height + 10) {
+          f.y = -10;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 10) f.x = -10;
+        if (f.x < -10) f.x = width + 10;
+      });
+      requestAnimationFrame(drawSnow);
     }
+    drawSnow();
 
     const firebaseConfig = {
       apiKey: "AIzaSyCPRA5wPYpIDSWbRqRbtKYRHFXp6dJJiEc",
@@ -715,7 +816,7 @@
       "Selena",
       "Meltem",
       "Aleyna",
-      "Arianna",
+      "Ari",
       "Naide",
       "Serhat",
       "Yusuf Doruatlı",
@@ -855,7 +956,7 @@
       const names = state.participants;
       const doneCount = Object.keys(state.drawnBy || {}).length;
       subtitleText.textContent = `${names.length} Katılımcı ile Canlı Çekiliş`;
-      progressText.textContent = `${doneCount} / ${names.length} tamamlandı`;
+      progressText.textContent = `${doneCount} / ${names.length}`;
 
       ownerSelect.innerHTML = "";
       names.forEach(name => {
@@ -949,7 +1050,7 @@
       }
 
       envelopeStage.innerHTML = `
-        <div class="wax-seal" id="sealBtn" title="Zarfı Aç">✦</div>
+        <div class="wax-seal" id="sealBtn" title="Zarfı Aç">🎁</div>
         <p style="color:var(--muted); font-size:1.05rem; margin-bottom:10px;">
           Sıranın sende olduğundan emin olduktan sonra mührü kır.
         </p>
