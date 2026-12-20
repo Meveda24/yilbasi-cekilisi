@@ -3,71 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yılbaşı Çekilişi • Old Money Edition</title>
+  <title>Christmas Yılbaşı Çekilişi • 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f1e7;
-      --card: #fbf8f1;
-      --green: #163024;
-      --green-light: #234736;
-      --burgundy: #5d1c24;
-      --gold: #b08d57;
-      --gold-light: #d7bc8c;
-      --text: #22201d;
-      --muted: #665f54;
-      --border: #cfc2a9;
+      --bg-dark: #0f291e;
+      --bg-deeper: #091a13;
+      --crimson: #7c1822;
+      --crimson-dark: #540f16;
+      --ivory: #fdf8f0;
+      --ivory-soft: #f4ead8;
+      --gold: #c9a255;
+      --gold-light: #e3c888;
+      --text: #221d18;
+      --muted: #6c6154;
+      --border: #d8c6a5;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background:
-        radial-gradient(circle at top, #fffdf8 0%, var(--bg) 60%, #ebe1cf 100%);
+      background: radial-gradient(circle at top, #173c2c 0%, var(--bg-dark) 55%, var(--bg-deeper) 100%);
       color: var(--text);
       font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
-      padding: 28px 16px 60px;
+      padding: 28px 16px 64px;
       line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 250, 240, 0.72);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) translateX(24px) rotate(360deg);
+      }
     }
 
     .frame {
-      max-width: 820px;
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--gold);
-      box-shadow: 0 20px 50px rgba(22, 48, 36, 0.12);
+      background: var(--ivory);
+      border: 2px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       padding: 10px;
     }
 
     .inner-frame {
-      border: 1px solid var(--border);
-      padding: 36px 28px;
+      border: 1px solid var(--crimson);
+      padding: 34px 26px;
+      background: linear-gradient(180deg, #fffcf6 0%, var(--ivory) 100%);
     }
 
     header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 22px;
+      padding-bottom: 20px;
     }
 
     .eyebrow {
       text-transform: uppercase;
       letter-spacing: 0.28em;
       font-size: 0.78rem;
-      color: var(--gold);
+      color: var(--crimson);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--green);
-      font-weight: 500;
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      color: var(--bg-dark);
+      font-weight: 700;
       letter-spacing: 0.02em;
     }
 
@@ -75,7 +102,7 @@
       font-style: italic;
       color: var(--muted);
       font-size: 1.15rem;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .status-pill {
@@ -83,41 +110,41 @@
       margin-top: 12px;
       padding: 4px 14px;
       font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      border: 1px solid var(--border);
-      color: var(--green);
-      background: #f2ebdc;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--gold);
+      color: var(--bg-dark);
+      background: var(--ivory-soft);
     }
 
     .tabs {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
       background: transparent;
       border: 1px solid var(--border);
-      color: var(--green);
+      color: var(--bg-dark);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1rem;
-      padding: 10px 26px;
+      font-size: 0.98rem;
+      padding: 10px 22px;
       cursor: pointer;
-      letter-spacing: 0.08em;
-      transition: all 0.25s ease;
+      letter-spacing: 0.06em;
+      transition: all 0.22s ease;
     }
 
     .tab-btn.active {
-      background: var(--green);
-      color: var(--card);
-      border-color: var(--green);
+      background: var(--crimson);
+      color: var(--ivory);
+      border-color: var(--crimson);
     }
 
     .tab-btn:hover:not(.active) {
       border-color: var(--gold);
-      color: var(--burgundy);
+      color: var(--crimson);
     }
 
     .panel { display: none; }
@@ -125,59 +152,59 @@
 
     .turn-banner {
       text-align: center;
-      background: #f2ebdc;
-      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
       padding: 18px;
       margin-bottom: 22px;
     }
 
     .turn-banner h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--burgundy);
+      color: var(--gold-light);
       font-size: 1.65rem;
       font-weight: 500;
     }
 
     .turn-banner p {
-      color: var(--muted);
+      color: #e9e1d2;
       font-size: 1.08rem;
       margin-top: 4px;
     }
 
     .participants-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
     .person-chip {
       border: 1px solid var(--border);
-      padding: 12px;
+      padding: 10px 8px;
       text-align: center;
       background: #fffdf9;
     }
 
     .person-chip.current {
-      border-color: var(--gold);
-      background: #f5efe2;
-      box-shadow: 0 0 0 1px var(--gold);
+      border: 2px solid var(--crimson);
+      background: #f9efe9;
     }
 
     .person-chip.done {
-      opacity: 0.65;
-      background: #efe9dc;
+      opacity: 0.62;
+      background: #eee6d7;
     }
 
     .person-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.15rem;
-      color: var(--green);
+      font-size: 1.08rem;
+      color: var(--bg-dark);
       font-weight: 600;
     }
 
     .person-meta {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -186,25 +213,25 @@
       text-align: center;
       padding: 32px 20px;
       border: 1px dashed var(--gold);
-      background: linear-gradient(180deg, #faf5ea 0%, #f3ebda 100%);
+      background: linear-gradient(180deg, #faf3e4 0%, #f1e5ce 100%);
       margin-bottom: 22px;
     }
 
     .wax-seal {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px;
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 16px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #8f2d38, var(--burgundy) 70%, #3d1015);
+      background: radial-gradient(circle at 30% 30%, #a52431, var(--crimson) 68%, var(--crimson-dark));
       border: 3px solid var(--gold-light);
-      color: #f6e7c8;
+      color: #fff6e0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.2rem;
       font-weight: 700;
-      box-shadow: 0 8px 22px rgba(93, 28, 36, 0.35);
+      box-shadow: 0 10px 24px rgba(124, 24, 34, 0.38);
       cursor: pointer;
       transition: transform 0.2s ease;
     }
@@ -212,7 +239,7 @@
     .wax-seal:hover { transform: scale(1.06); }
 
     .result-box {
-      margin-top: 16px;
+      margin-top: 12px;
       padding: 20px;
       border: 1px solid var(--gold);
       background: #fffdf9;
@@ -222,41 +249,38 @@
       text-transform: uppercase;
       letter-spacing: 0.2em;
       font-size: 0.78rem;
-      color: var(--gold);
+      color: var(--crimson);
+      font-weight: 700;
     }
 
     .result-name {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.2rem;
-      color: var(--green);
+      color: var(--bg-dark);
       margin: 6px 0;
     }
 
     .btn {
-      background: var(--green);
-      color: #fbf8f1;
-      border: 1px solid var(--green);
+      background: var(--bg-dark);
+      color: var(--ivory);
+      border: 1px solid var(--bg-dark);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 0.98rem;
-      letter-spacing: 0.06em;
-      padding: 11px 24px;
+      font-size: 0.96rem;
+      letter-spacing: 0.05em;
+      padding: 10px 22px;
       cursor: pointer;
       transition: all 0.2s ease;
-      margin: 6px 4px;
+      margin: 5px 4px;
     }
 
-    .btn:hover { background: var(--green-light); }
+    .btn:hover { background: #1a4231; }
 
-    .btn.secondary {
-      background: transparent;
-      color: var(--burgundy);
-      border-color: var(--burgundy);
+    .btn.crimson {
+      background: var(--crimson);
+      border-color: var(--crimson);
     }
 
-    .btn.secondary:hover {
-      background: var(--burgundy);
-      color: #fbf8f1;
-    }
+    .btn.crimson:hover { background: #961e2a; }
 
     .btn.gold {
       background: var(--gold);
@@ -264,7 +288,18 @@
       color: #fffdf8;
     }
 
-    .btn.gold:hover { background: #9a7947; }
+    .btn.gold:hover { background: #b18b42; }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .btn.secondary:hover {
+      background: var(--crimson);
+      color: var(--ivory);
+    }
 
     .btn.small {
       padding: 6px 14px;
@@ -277,28 +312,28 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
-    .wishlist-card {
+    .card-box {
       border: 1px solid var(--border);
       background: #fffdf9;
       padding: 18px;
       margin-bottom: 18px;
     }
 
-    .wishlist-card h3 {
+    .card-box h3 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--green);
+      color: var(--bg-dark);
       font-size: 1.3rem;
       margin-bottom: 10px;
     }
 
     .suggestion-box {
-      background: #f3ecde;
-      border-left: 3px solid var(--gold);
+      background: var(--ivory-soft);
+      border-left: 3px solid var(--crimson);
       padding: 14px 16px;
       margin: 12px 0;
       font-size: 1.12rem;
@@ -311,7 +346,7 @@
       margin-top: 12px;
     }
 
-    select, input[type="text"] {
+    select, input[type="text"], textarea {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.05rem;
       padding: 9px 12px;
@@ -320,6 +355,12 @@
       color: var(--text);
       flex: 1;
       min-width: 180px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
     }
 
     .wish-item {
@@ -335,7 +376,7 @@
 
     .wish-owner {
       font-weight: 700;
-      color: var(--burgundy);
+      color: var(--crimson);
       margin-right: 6px;
     }
 
@@ -350,17 +391,19 @@
     }
 
     @media (max-width: 560px) {
-      .inner-frame { padding: 24px 16px; }
+      .inner-frame { padding: 22px 14px; }
     }
   </style>
 </head>
 <body>
+  <div class="snow-container" id="snow"></div>
+
   <div class="frame">
     <div class="inner-frame">
       <header>
-        <div class="eyebrow">Est. 2026 • Yılbaşı Gecesi</div>
-        <h1>Sır & Zarafet Çekilişi</h1>
-        <p class="subtitle">Gülnihal, Leyla, Damla & Arianochka (Аріаночка)</p>
+        <div class="eyebrow">Christmas Edition • 2026</div>
+        <h1>Yılbaşı Çekilişi</h1>
+        <p class="subtitle" id="subtitleText">17 Katılımcı ile Canlı Çekiliş</p>
         <div class="status-pill" id="syncStatus">Canlı havuza bağlanılıyor…</div>
       </header>
 
@@ -369,43 +412,55 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="drawPanel">Çekiliş</button>
         <button class="tab-btn" data-tab="wishPanel">İstek Listesi</button>
+        <button class="tab-btn" data-tab="managePanel">Katılımcıları Düzenle</button>
       </div>
 
-      <!-- ÇEKİLİŞ SEKME -->
+      <!-- ÇEKİLİŞ -->
       <section class="panel active" id="drawPanel">
         <div class="participants-grid" id="participantsGrid"></div>
-
         <div class="turn-banner" id="turnBanner"></div>
-
         <div class="envelope-stage" id="envelopeStage"></div>
-
         <div class="toolbar">
           <span style="color: var(--muted); font-size: 0.96rem;">
-            Tüm seçimler anında tüm cihazlarda güncellenir.
+            Tüm çekimler anında tüm cihazlarda güncellenir.
           </span>
           <button class="btn secondary small" id="resetBtn">Çekilişi Sıfırla</button>
         </div>
       </section>
 
-      <!-- İSTEK LİSTESİ SEKME -->
+      <!-- İSTEK LİSTESİ -->
       <section class="panel" id="wishPanel">
-        <div class="wishlist-card">
-          <h3>Milyonluk Hediye Fikirleri</h3>
+        <div class="card-box">
+          <h3>Yılbaşı Hediye Fikirleri</h3>
           <div class="suggestion-box" id="suggestionText"></div>
           <div>
-            <button class="btn gold small" id="newSuggestionBtn">Yeni Milyonluk Öneri Ver</button>
-            <button class="btn small" id="addSuggestionBtn">Listeme Ekle</button>
+            <button class="btn gold small" id="newSuggestionBtn">Yeni Öneri Ver</button>
+            <button class="btn crimson small" id="addSuggestionBtn">Listeme Ekle</button>
           </div>
           <div class="form-row">
             <select id="ownerSelect"></select>
-            <input type="text" id="customWishInput" placeholder="Kendi lüks dileğini yaz (ör. Como Gölü'nde villa)…" />
+            <input type="text" id="customWishInput" placeholder="Kendi yılbaşı dileğini yaz…" />
             <button class="btn small" id="addCustomWishBtn">Ekle</button>
           </div>
         </div>
 
-        <div class="wishlist-card">
+        <div class="card-box">
           <h3>Ortak İstek Listesi</h3>
           <div id="wishListContainer"></div>
+        </div>
+      </section>
+
+      <!-- KATILIMCILARI DÜZENLE -->
+      <section class="panel" id="managePanel">
+        <div class="card-box">
+          <h3>Katılımcı Listesini Güncelle</h3>
+          <p style="color:var(--muted); margin-bottom:10px;">
+            İsimleri <strong>virgülle ayırarak</strong> veya <strong>alt alta</strong> yapıştırıp kaydedebilirsiniz. Kaydettiğinizde çekiliş yeni liste ile sıfırdan başlar.
+          </p>
+          <textarea id="bulkNamesInput" placeholder="Örn: Eda İsubü, Eda Sdü, Cansu..."></textarea>
+          <div style="margin-top:10px;">
+            <button class="btn crimson" id="saveNamesBtn">İsimleri Kaydet ve Çekilişi Başlat</button>
+          </div>
         </div>
       </section>
     </div>
@@ -421,6 +476,20 @@
       getDoc
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    // Kar yağışı efekti
+    const snowContainer = document.getElementById("snow");
+    const flakes = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("span");
+      el.className = "snowflake";
+      el.textContent = flakes[i % flakes.length];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (10 + Math.random() * 12) + "px";
+      el.style.animationDuration = (8 + Math.random() * 10) + "s";
+      el.style.animationDelay = (-Math.random() * 12) + "s";
+      snowContainer.appendChild(el);
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyCPRA5wPYpIDSWbRqRbtKYRHFXp6dJJiEc",
       authDomain: "yilbasi-cekilisi-a4041.firebaseapp.com",
@@ -431,59 +500,91 @@
       measurementId: "G-07K3RQYD73"
     };
 
-    const PARTICIPANTS = [
-      { id: "gulnihal", name: "Gülnihal", note: "Katılımcı" },
-      { id: "leyla", name: "Leyla", note: "Katılımcı" },
-      { id: "damla", name: "Damla", note: "Katılımcı" },
-      { id: "arianna", name: "Arianochka", note: "Arianna · Аріаночка" }
+    // 17 Kişi: Kızlar önce, erkekler sonra
+    const DEFAULT_PARTICIPANTS = [
+      "Eda İsubü",
+      "Eda Sdü",
+      "Cansu",
+      "Nisa",
+      "Janseli",
+      "Berfim",
+      "Yağmur",
+      "Buse",
+      "Selena",
+      "Meltem",
+      "Aleyna",
+      "Ari",
+      "Naide",
+      "Serhat",
+      "Yusuf Doruatlı",
+      "Ares",
+      "Ali"
     ];
 
-    const LUXURY_SUGGESTIONS = [
+    const GIFT_SUGGESTIONS = [
       "Monako limanında demirli 65 metrelik özel süperyat",
       "Patek Philippe Grandmaster Chime nadir koleksiyon saati",
-      "Cartier High Jewelry zümrüt ve pırlanta gerdanlık",
-      "İsviçre Alpleri'nde özel helikopter pistli şale",
+      "İsviçre Alpleri'nde özel helikopter pistli dağ şalesi",
       "Gulfstream G700 kıtalararası özel jet",
-      "Vincent van Gogh imzalı orijinal tablo (müzayede çıkışı)",
+      "Cartier High Jewelry zümrüt ve pırlanta gerdanlık",
       "Monte Carlo'da denize sıfır teraslı penthouse",
-      "GIA sertifikalı nadir pembe elmas yüzük",
       "Klasik koleksiyonluk 1962 Ferrari 250 GTO",
       "Karayipler'de özel iskeleli müstakil tropikal ada",
-      "Fransa'da Versailles tarzı restore edilmiş tarihi şato",
-      "İmparatorluk dönemi orijinal Fabergé yumurtası"
+      "Ayarlanabilir dambıl / ağırlık seti",
+      "2 kg Whey protein tozu (çikolata veya kurabiye aromalı)",
+      "Kreatin monohidrat ve shaker seti",
+      "Maç / antrenman tipi ragbi topu",
+      "Ağırlık kaldırma kemeri ve bileklik seti",
+      "Krampon çantası ve yedek krampon vidası seti",
+      "Buz banyosu / toparlanma küveti (ice bath tub)",
+      "Şarjlı derin doku masaj tabancası",
+      "Köpük rulo (foam roller) ve direnç bandı seti",
+      "Geniş bölmeli takım / sporcu çantası",
+      "Termoslu 2 litrelik antrenman matarası",
+      "Termal içlik / kompresyon tayt seti",
+      "El yayı ve ön kol güçlendirici",
+      "Sporcu güneş gözlüğü",
+      "Dişlik (mouthguard) ve koruyucu kutusu",
+      "Kinesiyoloji bandı ve buz jeli paketi",
+      "Çift cidarlı çelik kahve termosu",
+      "Nitelikli filtre kahve çekirdeği ve French Press",
+      "Yumuşak polar battaniye ve yün çorap seti",
+      "Kokulu yılbaşı mumu ve oda difüzörü",
+      "Sert kapaklı defter ve dolma kalem seti",
+      "Kitapçı hediye kartı",
+      "El kremi ve dudak nemlendiricisi bakım seti",
+      "Yılbaşı temalı kupa ve sıcak çikolata kutusu",
+      "Kablosuz Bluetooth hoparlör (kompakt boy)",
+      "Masaüstü kitap okuma lambası",
+      "Peluş uyku gözlüğü ve bitki çayı seti"
     ];
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const roomRef = doc(db, "draws", "yilbasi2026");
+    const roomRef = doc(db, "draws", "yilbasi2026_17kisi");
 
     let state = {
+      participants: [...DEFAULT_PARTICIPANTS],
       turnIndex: 0,
-      remainingPool: PARTICIPANTS.map(p => p.name),
-      drawnBy: {}, // Sadece kimin çektiğini göstermek için
-      assignments: {}, // Sadece çekim anında geçici gösterim + sıfırlama için
+      remainingPool: [...DEFAULT_PARTICIPANTS],
+      drawnBy: {},
+      assignments: {},
       wishes: []
     };
 
-    let localReveal = null; // { drawerName, targetName, isSelf }
-    let currentSuggestion = LUXURY_SUGGESTIONS[0];
+    let localReveal = null;
+    let currentSuggestion = GIFT_SUGGESTIONS[Math.floor(Math.random() * GIFT_SUGGESTIONS.length)];
 
     const syncStatus = document.getElementById("syncStatus");
     const errorBox = document.getElementById("errorBox");
+    const subtitleText = document.getElementById("subtitleText");
     const participantsGrid = document.getElementById("participantsGrid");
     const turnBanner = document.getElementById("turnBanner");
     const envelopeStage = document.getElementById("envelopeStage");
     const ownerSelect = document.getElementById("ownerSelect");
     const suggestionText = document.getElementById("suggestionText");
     const wishListContainer = document.getElementById("wishListContainer");
-
-    // Katılımcı dropdown
-    PARTICIPANTS.forEach(p => {
-      const opt = document.createElement("option");
-      opt.value = p.name;
-      opt.textContent = p.name;
-      ownerSelect.appendChild(opt);
-    });
+    const bulkNamesInput = document.getElementById("bulkNamesInput");
 
     suggestionText.textContent = currentSuggestion;
 
@@ -505,9 +606,10 @@
     async function saveState(nextState) {
       try {
         await setDoc(roomRef, nextState);
+        errorBox.style.display = "none";
       } catch (err) {
         console.error(err);
-        showError("Veritabanına kaydedilemedi. Firestore kurallarının 'test mode' (okuma/yazma açık) olduğundan emin ol.");
+        showError("Veritabanına kaydedilemedi. Firestore kurallarının açık olduğundan emin ol.");
       }
     }
 
@@ -528,7 +630,15 @@
 
     onSnapshot(roomRef, (snap) => {
       if (snap.exists()) {
-        state = snap.data();
+        const data = snap.data();
+        state = {
+          participants: Array.isArray(data.participants) && data.participants.length > 0 ? data.participants : [...DEFAULT_PARTICIPANTS],
+          turnIndex: typeof data.turnIndex === "number" ? data.turnIndex : 0,
+          remainingPool: Array.isArray(data.remainingPool) ? data.remainingPool : [...DEFAULT_PARTICIPANTS],
+          drawnBy: data.drawnBy || {},
+          assignments: data.assignments || {},
+          wishes: Array.isArray(data.wishes) ? data.wishes : []
+        };
         syncStatus.textContent = "● Canlı senkronize";
         renderAll();
       }
@@ -539,6 +649,21 @@
     });
 
     function renderAll() {
+      const names = state.participants;
+      subtitleText.textContent = `${names.length} Katılımcı ile Christmas Çekilişi`;
+
+      ownerSelect.innerHTML = "";
+      names.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        ownerSelect.appendChild(opt);
+      });
+
+      if (!document.activeElement || document.activeElement !== bulkNamesInput) {
+        bulkNamesInput.value = names.join("\n");
+      }
+
       renderParticipants();
       renderDrawArea();
       renderWishes();
@@ -546,42 +671,42 @@
 
     function renderParticipants() {
       participantsGrid.innerHTML = "";
-      PARTICIPANTS.forEach((p, idx) => {
-        const card = document.createElement("div");
-        const isDone = Boolean(state.drawnBy && state.drawnBy[p.name]);
+      state.participants.forEach((name, idx) => {
+        const isDone = Boolean(state.drawnBy[name]);
         const isCurrent = !isDone && idx === state.turnIndex;
+        const card = document.createElement("div");
         card.className = "person-chip" + (isCurrent ? " current" : "") + (isDone ? " done" : "");
         card.innerHTML = `
-          <div class="person-name">${p.name}</div>
-          <div class="person-meta">${isDone ? "Çekimini yaptı ✓" : (isCurrent ? "Sıra onda" : p.note)}</div>
+          <div class="person-name">${name}</div>
+          <div class="person-meta">${isDone ? "Çekimini yaptı ✓" : (isCurrent ? "Sıra onda" : "Katılımcı")}</div>
         `;
         participantsGrid.appendChild(card);
       });
     }
 
     function renderDrawArea() {
-      const total = PARTICIPANTS.length;
+      const total = state.participants.length;
       if (state.turnIndex >= total && !localReveal) {
         turnBanner.innerHTML = `
           <h2>Çekiliş Tamamlandı</h2>
-          <p>Herkes kendi gizli zarfını açtı. Mutlu ve zarif bir yeni yıl dileriz!</p>
+          <p>Herkes kendi gizli zarfını açtı. Mutlu Noeller & harika bir 2027 dileriz!</p>
         `;
         envelopeStage.innerHTML = `
-          <div style="font-size:1.25rem; color:var(--green); margin-bottom:10px;">
+          <div style="font-size:1.3rem; color:var(--bg-dark); margin-bottom:8px;">
             Tüm isimler havuzdan çekildi.
           </div>
-          <p style="color:var(--muted);">Yeni bir çekiliş başlatmak için aşağıdaki sıfırlama butonunu kullanabilirsiniz.</p>
+          <p style="color:var(--muted);">Yeni bir çekiliş için aşağıdaki sıfırlama butonunu kullanabilirsiniz.</p>
         `;
         return;
       }
 
-      const currentPerson = localReveal
-        ? { name: localReveal.drawerName }
-        : PARTICIPANTS[state.turnIndex];
+      const currentName = localReveal
+        ? localReveal.drawerName
+        : state.participants[state.turnIndex];
 
       turnBanner.innerHTML = `
-        <h2>Sıra: ${currentPerson.name}</h2>
-        <p>${localReveal ? "Sonucunu yalnızca sen gör." : "Balmumu mührüne dokun ve zarfını aç."}</p>
+        <h2>Sıra: ${currentName}</h2>
+        <p>${localReveal ? "Sonucunu yalnızca sen gör." : "Kırmızı balmumu mührüne dokun ve zarfını aç."}</p>
       `;
 
       if (localReveal) {
@@ -590,25 +715,25 @@
             <div class="result-box">
               <div class="result-label">Ters Köşe</div>
               <div class="result-name">${localReveal.targetName}</div>
-              <p style="color:var(--burgundy); font-size:1.12rem; margin:8px 0 14px;">
-                Kendini çektin! Aristokrat kurallar gereği yeniden çekme hakkın var.
+              <p style="color:var(--crimson); font-size:1.12rem; margin:8px 0 14px;">
+                Kendini çektin! Yeniden çekme hakkın var.
               </p>
               <button class="btn gold" id="redrawBtn">Yeniden Çek</button>
             </div>
           `;
-          document.getElementById("redrawBtn").addEventListener("click", () => handleDraw(currentPerson.name));
+          document.getElementById("redrawBtn").addEventListener("click", () => handleDraw(currentName));
         } else {
           envelopeStage.innerHTML = `
             <div class="result-box">
               <div class="result-label">Hediye Alacağın Kişi</div>
               <div class="result-name">${localReveal.targetName}</div>
               <p style="color:var(--muted); font-size:1.05rem; margin:6px 0 14px;">
-                İsmi aklına not et ve ekranı gizle.
+                İsmi not et ve diğerleri görmeden gizle.
               </p>
-              <button class="btn" id="confirmHideBtn">Gördüm, Gizle ve Sıradakine Geç</button>
+              <button class="btn crimson" id="confirmHideBtn">Gördüm, Gizle ve Sıradakine Geç</button>
             </div>
           `;
-          document.getElementById("confirmHideBtn").addEventListener("click", async () => {
+          document.getElementById("confirmHideBtn").addEventListener("click", () => {
             localReveal = null;
             renderAll();
           });
@@ -617,24 +742,23 @@
       }
 
       envelopeStage.innerHTML = `
-        <div class="wax-seal" id="sealBtn" title="Zarfı Aç">S</div>
+        <div class="wax-seal" id="sealBtn" title="Zarfı Aç">✦</div>
         <p style="color:var(--muted); font-size:1.08rem;">
-          Kendi adına tıkladığından emin olduktan sonra mührü kır.
+          Sıranın sende olduğundan emin olduktan sonra mührü kır.
         </p>
         <div style="margin-top:12px;">
-          <button class="btn gold" id="drawBtn">Zarfımı Aç</button>
+          <button class="btn crimson" id="drawBtn">Zarfımı Aç</button>
         </div>
       `;
 
-      document.getElementById("sealBtn").addEventListener("click", () => handleDraw(currentPerson.name));
-      document.getElementById("drawBtn").addEventListener("click", () => handleDraw(currentPerson.name));
+      document.getElementById("sealBtn").addEventListener("click", () => handleDraw(currentName));
+      document.getElementById("drawBtn").addEventListener("click", () => handleDraw(currentName));
     }
 
     async function handleDraw(drawerName) {
-      const pool = Array.isArray(state.remainingPool) ? [...state.remainingPool] : [];
+      const pool = [...state.remainingPool];
       if (pool.length === 0) return;
 
-      // Kilitlenme önleyici: Son 1 kişi kaldıysa kendine çıkmasın
       if (pool.length === 1 && pool[0] === drawerName) {
         showError("Son kişi kendine kaldı! Lütfen 'Çekilişi Sıfırla' ile tekrar başlayın.");
         return;
@@ -643,22 +767,18 @@
       const pickIndex = Math.floor(Math.random() * pool.length);
       const picked = pool[pickIndex];
 
-      // Kendini çekme durumu: havuzdan çıkarma, yeniden çek hakkı ver
       if (picked === drawerName) {
         localReveal = { drawerName, targetName: picked, isSelf: true };
         renderDrawArea();
         return;
       }
 
-      // Geçerli çekim: isim havuzdan çıkar, sıra ilerler
       pool.splice(pickIndex, 1);
-      const nextDrawnBy = { ...(state.drawnBy || {}), [drawerName]: true };
-      const nextAssignments = { ...(state.assignments || {}), [drawerName]: picked };
       const nextState = {
         ...state,
         remainingPool: pool,
-        drawnBy: nextDrawnBy,
-        assignments: nextAssignments,
+        drawnBy: { ...state.drawnBy, [drawerName]: true },
+        assignments: { ...state.assignments, [drawerName]: picked },
         turnIndex: state.turnIndex + 1
       };
 
@@ -668,46 +788,68 @@
     }
 
     document.getElementById("resetBtn").addEventListener("click", async () => {
-      const ok = confirm("Çekilişi sıfırlayıp herkesi havuza geri almak istiyor musunuz?");
-      if (!ok) return;
+      if (!confirm("Çekilişi sıfırlayıp herkesi havuza geri almak istiyor musunuz?")) return;
       localReveal = null;
-      const resetState = {
+      await saveState({
         ...state,
         turnIndex: 0,
-        remainingPool: PARTICIPANTS.map(p => p.name),
+        remainingPool: [...state.participants],
         drawnBy: {},
         assignments: {}
-      };
-      await saveState(resetState);
+      });
+    });
+
+    document.getElementById("saveNamesBtn").addEventListener("click", async () => {
+      const raw = bulkNamesInput.value;
+      const parsed = raw
+        .split(/[\n,;]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (parsed.length < 2) {
+        showError("En az 2 katılımcı ismi girmelisiniz.");
+        return;
+      }
+
+      const unique = [...new Set(parsed)];
+      localReveal = null;
+      await saveState({
+        ...state,
+        participants: unique,
+        turnIndex: 0,
+        remainingPool: [...unique],
+        drawnBy: {},
+        assignments: {}
+      });
+
+      document.querySelector('[data-tab="drawPanel"]').click();
     });
 
     // İstek Listesi
     document.getElementById("newSuggestionBtn").addEventListener("click", () => {
-      const others = LUXURY_SUGGESTIONS.filter(s => s !== currentSuggestion);
+      const others = GIFT_SUGGESTIONS.filter(s => s !== currentSuggestion);
       currentSuggestion = others[Math.floor(Math.random() * others.length)];
       suggestionText.textContent = currentSuggestion;
     });
 
     document.getElementById("addSuggestionBtn").addEventListener("click", async () => {
-      const owner = ownerSelect.value;
-      const nextWishes = [
-        ...(state.wishes || []),
-        { id: Date.now().toString(), owner, text: currentSuggestion }
-      ];
-      await saveState({ ...state, wishes: nextWishes });
+      const owner = ownerSelect.value || state.participants[0];
+      await saveState({
+        ...state,
+        wishes: [...state.wishes, { id: Date.now().toString(), owner, text: currentSuggestion }]
+      });
     });
 
     document.getElementById("addCustomWishBtn").addEventListener("click", async () => {
       const input = document.getElementById("customWishInput");
       const text = input.value.trim();
       if (!text) return;
-      const owner = ownerSelect.value;
-      const nextWishes = [
-        ...(state.wishes || []),
-        { id: Date.now().toString(), owner, text }
-      ];
+      const owner = ownerSelect.value || state.participants[0];
       input.value = "";
-      await saveState({ ...state, wishes: nextWishes });
+      await saveState({
+        ...state,
+        wishes: [...state.wishes, { id: Date.now().toString(), owner, text }]
+      });
     });
 
     function renderWishes() {
@@ -722,11 +864,13 @@
         row.className = "wish-item";
         row.innerHTML = `
           <div><span class="wish-owner">${item.owner}:</span> ${item.text}</div>
-          <button class="btn secondary small" data-id="${item.id}">Sil</button>
+          <button class="btn secondary small">Sil</button>
         `;
         row.querySelector("button").addEventListener("click", async () => {
-          const nextWishes = wishes.filter(w => w.id !== item.id);
-          await saveState({ ...state, wishes: nextWishes });
+          await saveState({
+            ...state,
+            wishes: wishes.filter(w => w.id !== item.id)
+          });
         });
         wishListContainer.appendChild(row);
       });
