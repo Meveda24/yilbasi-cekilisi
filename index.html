@@ -6,35 +6,39 @@
   <title>Christmas Yılbaşı Çekilişi • 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f291e;
-      --bg-deeper: #091a13;
-      --crimson: #7c1822;
-      --crimson-dark: #540f16;
-      --ivory: #fdf8f0;
-      --ivory-soft: #f4ead8;
-      --gold: #c9a255;
-      --gold-light: #e3c888;
-      --text: #221d18;
-      --muted: #6c6154;
-      --border: #d8c6a5;
+      --pine-deep: #122d24;
+      --pine-mid: #1f4739;
+      --pine-soft: #355f4f;
+      --cream: #fbf7ef;
+      --cream-warm: #f3eadb;
+      --paper: #fffdf9;
+      --crimson: #8f222c;
+      --crimson-dark: #63131b;
+      --gold: #c8a258;
+      --gold-light: #e5ca8c;
+      --ink: #24211c;
+      --muted: #6c6356;
+      --border: #dfd1b8;
+      --shadow: 0 18px 45px rgba(18, 45, 36, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: radial-gradient(circle at top, #173c2c 0%, var(--bg-dark) 55%, var(--bg-deeper) 100%);
-      color: var(--text);
+      background: linear-gradient(180deg, #10261e 0%, #17382c 38%, #0e221b 100%);
+      color: var(--ink);
       font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
-      padding: 28px 16px 64px;
+      padding: 16px 12px 56px;
       line-height: 1.5;
       overflow-x: hidden;
       position: relative;
     }
 
+    /* Yumuşak kar yağışı */
     .snow-container {
       position: fixed;
       inset: 0;
@@ -45,265 +49,373 @@
 
     .snowflake {
       position: absolute;
-      top: -12px;
-      color: rgba(255, 250, 240, 0.72);
+      top: -14px;
+      color: rgba(255, 250, 240, 0.65);
       user-select: none;
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       to {
-        transform: translateY(105vh) translateX(24px) rotate(360deg);
+        transform: translateY(105vh) translateX(22px) rotate(360deg);
       }
     }
 
-    .frame {
+    /* Ana Kart */
+    .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 860px;
+      max-width: 780px;
       margin: 0 auto;
-      background: var(--ivory);
-      border: 2px solid var(--gold);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      padding: 10px;
+      background: var(--cream);
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 162, 88, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
     }
 
-    .inner-frame {
-      border: 1px solid var(--crimson);
-      padding: 34px 26px;
-      background: linear-gradient(180deg, #fffcf6 0%, var(--ivory) 100%);
-    }
-
-    header {
+    /* Üst Kış / Papercut Hero Bölümü */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, #122d24 0%, #1e4336 62%, #2b5444 100%);
+      color: var(--cream);
       text-align: center;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
+      padding: 34px 20px 88px;
+      overflow: hidden;
     }
 
-    .eyebrow {
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, var(--gold-light), transparent),
+        radial-gradient(1.5px 1.5px at 28% 12%, #fff8e7, transparent),
+        radial-gradient(2.5px 2.5px at 50% 10%, var(--gold-light), transparent),
+        radial-gradient(1.5px 1.5px at 74% 18%, #fff8e7, transparent),
+        radial-gradient(2px 2px at 88% 28%, var(--gold-light), transparent),
+        radial-gradient(1.5px 1.5px at 82% 10%, #fff8e7, transparent),
+        radial-gradient(1.5px 1.5px at 18% 42%, rgba(255,248,231,0.7), transparent);
+      opacity: 0.9;
+    }
+
+    .north-star {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 0 10px rgba(229, 202, 140, 0.7));
+    }
+
+    .hero-eyebrow {
       text-transform: uppercase;
       letter-spacing: 0.28em;
-      font-size: 0.78rem;
-      color: var(--crimson);
+      font-size: 0.72rem;
+      color: var(--gold-light);
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    h1 {
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 7vw, 2.9rem);
+      color: var(--gold-light);
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    .hero h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 4.2vw, 2.9rem);
-      color: var(--bg-dark);
+      font-size: clamp(1.9rem, 6vw, 2.75rem);
+      color: #fffdf8;
       font-weight: 700;
       letter-spacing: 0.02em;
+      margin-top: -2px;
     }
 
-    .subtitle {
+    .hero-sub {
       font-style: italic;
-      color: var(--muted);
-      font-size: 1.15rem;
-      margin-top: 4px;
+      color: #e4ddd0;
+      font-size: 1.05rem;
+      margin-top: 6px;
     }
 
     .status-pill {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 4px 14px;
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      border: 1px solid var(--gold);
-      color: var(--bg-dark);
-      background: var(--ivory-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      background: rgba(251, 247, 239, 0.14);
+      border: 1px solid rgba(229, 202, 140, 0.55);
+      color: #fff8e7;
+      backdrop-filter: blur(4px);
     }
 
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9be8b0;
+      display: inline-block;
+    }
+
+    .hero-hills {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 78px;
+      display: block;
+    }
+
+    /* İçerik Alanı */
+    .content {
+      padding: 20px 18px 28px;
+    }
+
+    /* Sekmeler - Mobilde Tek Satır / Dengeli */
     .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--cream-warm);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
     }
 
     .tab-btn {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--bg-dark);
+      border: none;
+      color: var(--pine-deep);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 0.98rem;
-      padding: 10px 22px;
+      font-size: clamp(0.78rem, 2.8vw, 0.96rem);
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 12px;
       cursor: pointer;
-      letter-spacing: 0.06em;
       transition: all 0.22s ease;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
       background: var(--crimson);
-      color: var(--ivory);
-      border-color: var(--crimson);
-    }
-
-    .tab-btn:hover:not(.active) {
-      border-color: var(--gold);
-      color: var(--crimson);
+      color: #fffdf9;
+      box-shadow: 0 6px 16px rgba(143, 34, 44, 0.28);
     }
 
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* Sıra Banner */
     .turn-banner {
+      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--pine-mid) 100%);
+      color: var(--cream);
+      border-radius: 20px;
+      padding: 18px 16px;
       text-align: center;
-      background: var(--bg-dark);
-      color: var(--ivory);
-      border: 1px solid var(--gold);
-      padding: 18px;
-      margin-bottom: 22px;
+      border: 1px solid rgba(200, 162, 88, 0.55);
+      box-shadow: 0 12px 26px rgba(18, 45, 36, 0.18);
+      margin-bottom: 18px;
+    }
+
+    .turn-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      font-weight: 700;
     }
 
     .turn-banner h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--gold-light);
-      font-size: 1.65rem;
-      font-weight: 500;
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      color: #fffdf8;
+      font-weight: 700;
+      margin: 2px 0;
     }
 
     .turn-banner p {
-      color: #e9e1d2;
-      font-size: 1.08rem;
-      margin-top: 4px;
+      color: #e4ddd0;
+      font-size: 1rem;
     }
 
-    .participants-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .person-chip {
-      border: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: center;
-      background: #fffdf9;
-    }
-
-    .person-chip.current {
-      border: 2px solid var(--crimson);
-      background: #f9efe9;
-    }
-
-    .person-chip.done {
-      opacity: 0.62;
-      background: #eee6d7;
-    }
-
-    .person-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.08rem;
-      color: var(--bg-dark);
-      font-weight: 600;
-    }
-
-    .person-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    /* Balmumu Mühür & Zarf Sahnesi */
     .envelope-stage {
       text-align: center;
-      padding: 32px 20px;
-      border: 1px dashed var(--gold);
-      background: linear-gradient(180deg, #faf3e4 0%, #f1e5ce 100%);
+      padding: 28px 18px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top, #fffdf8 0%, #f5ece0 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), var(--shadow);
       margin-bottom: 22px;
     }
 
     .wax-seal {
-      width: 98px;
-      height: 98px;
-      margin: 0 auto 16px;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #a52431, var(--crimson) 68%, var(--crimson-dark));
+      background: radial-gradient(circle at 30% 28%, #c03440, var(--crimson) 64%, var(--crimson-dark));
       border: 3px solid var(--gold-light);
-      color: #fff6e0;
+      color: #fff7e3;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(124, 24, 34, 0.38);
+      font-size: 2.3rem;
+      box-shadow: 0 12px 26px rgba(143, 34, 44, 0.36);
       cursor: pointer;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .wax-seal:hover { transform: scale(1.06); }
+    .wax-seal:active { transform: scale(0.95); }
+    .wax-seal:hover { transform: scale(1.05); }
 
     .result-box {
-      margin-top: 12px;
-      padding: 20px;
+      padding: 20px 14px;
+      border-radius: 16px;
       border: 1px solid var(--gold);
-      background: #fffdf9;
+      background: var(--paper);
     }
 
     .result-label {
       text-transform: uppercase;
       letter-spacing: 0.2em;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--crimson);
       font-weight: 700;
     }
 
     .result-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.2rem;
-      color: var(--bg-dark);
+      font-size: clamp(1.85rem, 6vw, 2.3rem);
+      color: var(--pine-deep);
       margin: 6px 0;
     }
 
-    .btn {
-      background: var(--bg-dark);
-      color: var(--ivory);
-      border: 1px solid var(--bg-dark);
+    /* Katılımcı Grid */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .section-title h3 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 0.96rem;
-      letter-spacing: 0.05em;
-      padding: 10px 22px;
+      color: var(--pine-deep);
+      font-size: 1.15rem;
+    }
+
+    .section-count {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .participants-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .person-chip {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      background: var(--paper);
+      box-shadow: 0 4px 12px rgba(18, 45, 36, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .person-chip.current {
+      border: 2px solid var(--crimson);
+      background: #fdf2ef;
+      box-shadow: 0 8px 18px rgba(143, 34, 44, 0.14);
+    }
+
+    .person-chip.done {
+      background: #efe7d9;
+      opacity: 0.72;
+    }
+
+    .person-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.02rem;
+      color: var(--pine-deep);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .person-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .person-chip.current .person-meta {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* Butonlar */
+    .btn {
+      background: var(--pine-deep);
+      color: #fffdf8;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 11px 24px;
       cursor: pointer;
       transition: all 0.2s ease;
-      margin: 5px 4px;
+      margin: 4px;
+      box-shadow: 0 6px 14px rgba(18, 45, 36, 0.18);
     }
 
-    .btn:hover { background: #1a4231; }
+    .btn:hover { background: var(--pine-mid); }
 
     .btn.crimson {
-      background: var(--crimson);
-      border-color: var(--crimson);
+      background: linear-gradient(135deg, #a32632 0%, var(--crimson) 100%);
+      box-shadow: 0 8px 18px rgba(143, 34, 44, 0.28);
     }
 
-    .btn.crimson:hover { background: #961e2a; }
+    .btn.crimson:hover { opacity: 0.94; }
 
     .btn.gold {
-      background: var(--gold);
-      border-color: var(--gold);
+      background: linear-gradient(135deg, #d7b269 0%, #b88e3f 100%);
       color: #fffdf8;
+      box-shadow: 0 8px 18px rgba(200, 162, 88, 0.28);
     }
-
-    .btn.gold:hover { background: #b18b42; }
 
     .btn.secondary {
       background: transparent;
       color: var(--crimson);
-      border-color: var(--crimson);
-    }
-
-    .btn.secondary:hover {
-      background: var(--crimson);
-      color: var(--ivory);
+      border: 1px solid var(--crimson);
+      box-shadow: none;
     }
 
     .btn.small {
-      padding: 6px 14px;
-      font-size: 0.88rem;
+      padding: 8px 16px;
+      font-size: 0.85rem;
     }
 
     .toolbar {
@@ -312,36 +424,41 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
+    /* Kartlar */
     .card-box {
       border: 1px solid var(--border);
-      background: #fffdf9;
+      border-radius: 18px;
+      background: var(--paper);
       padding: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(18, 45, 36, 0.05);
     }
 
     .card-box h3 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--bg-dark);
-      font-size: 1.3rem;
+      color: var(--pine-deep);
+      font-size: 1.2rem;
       margin-bottom: 10px;
     }
 
     .suggestion-box {
-      background: var(--ivory-soft);
-      border-left: 3px solid var(--crimson);
+      background: var(--cream-warm);
+      border-left: 4px solid var(--crimson);
+      border-radius: 10px;
       padding: 14px 16px;
-      margin: 12px 0;
-      font-size: 1.12rem;
+      margin: 10px 0 12px;
+      font-size: 1.1rem;
+      color: var(--pine-deep);
+      font-weight: 600;
     }
 
     .form-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-top: 12px;
     }
@@ -349,17 +466,18 @@
     select, input[type="text"], textarea {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.05rem;
-      padding: 9px 12px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
+      border-radius: 12px;
       background: #fffdf9;
-      color: var(--text);
+      color: var(--ink);
       flex: 1;
-      min-width: 180px;
+      min-width: 160px;
     }
 
     textarea {
       width: 100%;
-      min-height: 110px;
+      min-height: 140px;
       resize: vertical;
     }
 
@@ -367,9 +485,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid #e7decb;
+      border-bottom: 1px solid #e9dfd0;
     }
 
     .wish-item:last-child { border-bottom: none; }
@@ -385,44 +503,75 @@
       border: 1px solid #d4a3a3;
       color: #6b1f1f;
       padding: 12px;
+      border-radius: 12px;
       margin-bottom: 16px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       display: none;
-    }
-
-    @media (max-width: 560px) {
-      .inner-frame { padding: 22px 14px; }
     }
   </style>
 </head>
 <body>
   <div class="snow-container" id="snow"></div>
 
-  <div class="frame">
-    <div class="inner-frame">
-      <header>
-        <div class="eyebrow">Christmas Edition • 2026</div>
-        <h1>Yılbaşı Çekilişi</h1>
-        <p class="subtitle" id="subtitleText">17 Katılımcı ile Canlı Çekiliş</p>
-        <div class="status-pill" id="syncStatus">Canlı havuza bağlanılıyor…</div>
-      </header>
+  <main class="app-shell">
+    <!-- Kış Manzaralı Hero -->
+    <header class="hero">
+      <div class="hero-stars"></div>
 
+      <svg class="north-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 2L37.5 26.5L62 32L37.5 37.5L32 62L26.5 37.5L2 32L26.5 26.5L32 2Z" fill="#e5ca8c"/>
+        <circle cx="32" cy="32" r="4" fill="#fffdf8"/>
+      </svg>
+
+      <div class="hero-eyebrow">Christmas Edition • 2026</div>
+      <div class="hero-script">Happy Holidays</div>
+      <h1>Yılbaşı Çekilişi</h1>
+      <p class="hero-sub" id="subtitleText">17 Katılımcı ile Canlı Çekiliş</p>
+      <div class="status-pill" id="syncStatus">
+        <span class="status-dot"></span> Canlı havuza bağlanılıyor…
+      </div>
+
+      <!-- Kâğıt Kesme (Papercut) Tepeler & Çam Ağaçları -->
+      <svg class="hero-hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,78 C190,26 360,96 580,58 C800,20 980,82 1200,40 L1200,120 L0,120 Z" fill="#efe6d6"/>
+        <polygon points="105,64 82,98 128,98" fill="#355f4f"/>
+        <polygon points="105,46 86,78 124,78" fill="#254c3e"/>
+        <polygon points="165,68 147,96 183,96" fill="#477261"/>
+        <polygon points="1055,58 1030,96 1080,96" fill="#355f4f"/>
+        <polygon points="1055,38 1034,72 1076,72" fill="#1f4739"/>
+        <polygon points="1115,64 1096,95 1134,95" fill="#477261"/>
+        <!-- Minik sıcak pencereli kış evi -->
+        <rect x="860" y="64" width="38" height="28" rx="2" fill="#fffaf0"/>
+        <polygon points="854,65 879,44 904,65" fill="#8f222c"/>
+        <rect x="871" y="72" width="7" height="8" rx="1" fill="#e5b869"/>
+        <rect x="884" y="72" width="7" height="8" rx="1" fill="#e5b869"/>
+        <path d="M0,96 C260,64 460,118 760,84 C960,62 1090,94 1200,76 L1200,120 L0,120 Z" fill="#fbf7ef"/>
+      </svg>
+    </header>
+
+    <div class="content">
       <div class="error-note" id="errorBox"></div>
 
-      <div class="tabs">
+      <nav class="tabs" aria-label="Sekmeler">
         <button class="tab-btn active" data-tab="drawPanel">Çekiliş</button>
         <button class="tab-btn" data-tab="wishPanel">İstek Listesi</button>
-        <button class="tab-btn" data-tab="managePanel">Katılımcıları Düzenle</button>
-      </div>
+        <button class="tab-btn" data-tab="managePanel">Katılımcılar</button>
+      </nav>
 
       <!-- ÇEKİLİŞ -->
       <section class="panel active" id="drawPanel">
-        <div class="participants-grid" id="participantsGrid"></div>
         <div class="turn-banner" id="turnBanner"></div>
         <div class="envelope-stage" id="envelopeStage"></div>
+
+        <div class="section-title">
+          <h3>Katılımcı Sırası</h3>
+          <span class="section-count" id="progressText">0 / 17</span>
+        </div>
+        <div class="participants-grid" id="participantsGrid"></div>
+
         <div class="toolbar">
-          <span style="color: var(--muted); font-size: 0.96rem;">
-            Tüm çekimler anında tüm cihazlarda güncellenir.
+          <span style="color: var(--muted); font-size: 0.94rem;">
+            Her çekim tüm telefonlarda anında güncellenir.
           </span>
           <button class="btn secondary small" id="resetBtn">Çekilişi Sıfırla</button>
         </div>
@@ -431,7 +580,7 @@
       <!-- İSTEK LİSTESİ -->
       <section class="panel" id="wishPanel">
         <div class="card-box">
-          <h3>Yılbaşı Hediye Fikirleri</h3>
+          <h3>Hediye Fikirleri</h3>
           <div class="suggestion-box" id="suggestionText"></div>
           <div>
             <button class="btn gold small" id="newSuggestionBtn">Yeni Öneri Ver</button>
@@ -454,17 +603,17 @@
       <section class="panel" id="managePanel">
         <div class="card-box">
           <h3>Katılımcı Listesini Güncelle</h3>
-          <p style="color:var(--muted); margin-bottom:10px;">
+          <p style="color:var(--muted); margin-bottom:10px; font-size:0.98rem;">
             İsimleri <strong>virgülle ayırarak</strong> veya <strong>alt alta</strong> yapıştırıp kaydedebilirsiniz. Kaydettiğinizde çekiliş yeni liste ile sıfırdan başlar.
           </p>
           <textarea id="bulkNamesInput" placeholder="Örn: Eda İsubü, Eda Sdü, Cansu..."></textarea>
-          <div style="margin-top:10px;">
-            <button class="btn crimson" id="saveNamesBtn">İsimleri Kaydet ve Çekilişi Başlat</button>
+          <div style="margin-top:12px;">
+            <button class="btn crimson" id="saveNamesBtn">İsimleri Kaydet ve Başlat</button>
           </div>
         </div>
       </section>
     </div>
-  </div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -479,13 +628,13 @@
     // Kar yağışı efekti
     const snowContainer = document.getElementById("snow");
     const flakes = ["❄", "❅", "❆", "•"];
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 24; i++) {
       const el = document.createElement("span");
       el.className = "snowflake";
       el.textContent = flakes[i % flakes.length];
       el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (10 + Math.random() * 12) + "px";
-      el.style.animationDuration = (8 + Math.random() * 10) + "s";
+      el.style.fontSize = (9 + Math.random() * 11) + "px";
+      el.style.animationDuration = (9 + Math.random() * 10) + "s";
       el.style.animationDelay = (-Math.random() * 12) + "s";
       snowContainer.appendChild(el);
     }
@@ -500,7 +649,6 @@
       measurementId: "G-07K3RQYD73"
     };
 
-    // 17 Kişi: Kızlar önce, erkekler sonra
     const DEFAULT_PARTICIPANTS = [
       "Eda İsubü",
       "Eda Sdü",
@@ -513,7 +661,7 @@
       "Selena",
       "Meltem",
       "Aleyna",
-      "Arianna",
+      "Ari",
       "Naide",
       "Serhat",
       "Yusuf Doruatlı",
@@ -578,6 +726,7 @@
     const syncStatus = document.getElementById("syncStatus");
     const errorBox = document.getElementById("errorBox");
     const subtitleText = document.getElementById("subtitleText");
+    const progressText = document.getElementById("progressText");
     const participantsGrid = document.getElementById("participantsGrid");
     const turnBanner = document.getElementById("turnBanner");
     const envelopeStage = document.getElementById("envelopeStage");
@@ -639,7 +788,7 @@
           assignments: data.assignments || {},
           wishes: Array.isArray(data.wishes) ? data.wishes : []
         };
-        syncStatus.textContent = "● Canlı senkronize";
+        syncStatus.innerHTML = `<span class="status-dot"></span> Canlı senkronize`;
         renderAll();
       }
     }, (err) => {
@@ -650,7 +799,9 @@
 
     function renderAll() {
       const names = state.participants;
+      const doneCount = Object.keys(state.drawnBy || {}).length;
       subtitleText.textContent = `${names.length} Katılımcı ile Christmas Çekilişi`;
+      progressText.textContent = `${doneCount} / ${names.length} tamamlandı`;
 
       ownerSelect.innerHTML = "";
       names.forEach(name => {
@@ -678,7 +829,7 @@
         card.className = "person-chip" + (isCurrent ? " current" : "") + (isDone ? " done" : "");
         card.innerHTML = `
           <div class="person-name">${name}</div>
-          <div class="person-meta">${isDone ? "Çekimini yaptı ✓" : (isCurrent ? "Sıra onda" : "Katılımcı")}</div>
+          <div class="person-meta">${isDone ? "Çekimini yaptı ✓" : (isCurrent ? "Sıra onda" : "Bekliyor")}</div>
         `;
         participantsGrid.appendChild(card);
       });
@@ -688,14 +839,15 @@
       const total = state.participants.length;
       if (state.turnIndex >= total && !localReveal) {
         turnBanner.innerHTML = `
-          <h2>Çekiliş Tamamlandı</h2>
-          <p>Herkes kendi gizli zarfını açtı. Mutlu Noeller & harika bir 2027 dileriz!</p>
+          <div class="turn-kicker">Tamamlandı</div>
+          <h2>Mutlu Yıllar!</h2>
+          <p>Herkes kendi gizli zarfını açtı ve eşleşmeler kaydedildi.</p>
         `;
         envelopeStage.innerHTML = `
-          <div style="font-size:1.3rem; color:var(--bg-dark); margin-bottom:8px;">
+          <div style="font-size:1.25rem; color:var(--pine-deep); font-weight:600; margin-bottom:6px;">
             Tüm isimler havuzdan çekildi.
           </div>
-          <p style="color:var(--muted);">Yeni bir çekiliş için aşağıdaki sıfırlama butonunu kullanabilirsiniz.</p>
+          <p style="color:var(--muted);">Yeni bir çekiliş başlatmak için aşağıdaki sıfırlama butonunu kullanabilirsiniz.</p>
         `;
         return;
       }
@@ -705,8 +857,9 @@
         : state.participants[state.turnIndex];
 
       turnBanner.innerHTML = `
-        <h2>Sıra: ${currentName}</h2>
-        <p>${localReveal ? "Sonucunu yalnızca sen gör." : "Kırmızı balmumu mührüne dokun ve zarfını aç."}</p>
+        <div class="turn-kicker">${localReveal ? "Gizli Zarf" : "Sıradaki Katılımcı"}</div>
+        <h2>${currentName}</h2>
+        <p>${localReveal ? "Sonucunu yalnızca sen gör." : "Balmumu mührüne dokun ve zarfını aç."}</p>
       `;
 
       if (localReveal) {
@@ -715,7 +868,7 @@
             <div class="result-box">
               <div class="result-label">Ters Köşe</div>
               <div class="result-name">${localReveal.targetName}</div>
-              <p style="color:var(--crimson); font-size:1.12rem; margin:8px 0 14px;">
+              <p style="color:var(--crimson); font-size:1.08rem; margin:6px 0 14px;">
                 Kendini çektin! Yeniden çekme hakkın var.
               </p>
               <button class="btn gold" id="redrawBtn">Yeniden Çek</button>
@@ -727,10 +880,10 @@
             <div class="result-box">
               <div class="result-label">Hediye Alacağın Kişi</div>
               <div class="result-name">${localReveal.targetName}</div>
-              <p style="color:var(--muted); font-size:1.05rem; margin:6px 0 14px;">
+              <p style="color:var(--muted); font-size:1rem; margin:4px 0 14px;">
                 İsmi not et ve diğerleri görmeden gizle.
               </p>
-              <button class="btn crimson" id="confirmHideBtn">Gördüm, Gizle ve Sıradakine Geç</button>
+              <button class="btn crimson" id="confirmHideBtn">Gördüm, Gizle</button>
             </div>
           `;
           document.getElementById("confirmHideBtn").addEventListener("click", () => {
@@ -743,12 +896,10 @@
 
       envelopeStage.innerHTML = `
         <div class="wax-seal" id="sealBtn" title="Zarfı Aç">✦</div>
-        <p style="color:var(--muted); font-size:1.08rem;">
+        <p style="color:var(--muted); font-size:1.05rem; margin-bottom:10px;">
           Sıranın sende olduğundan emin olduktan sonra mührü kır.
         </p>
-        <div style="margin-top:12px;">
-          <button class="btn crimson" id="drawBtn">Zarfımı Aç</button>
-        </div>
+        <button class="btn crimson" id="drawBtn">Zarfımı Aç</button>
       `;
 
       document.getElementById("sealBtn").addEventListener("click", () => handleDraw(currentName));
